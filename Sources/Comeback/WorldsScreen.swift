@@ -44,7 +44,7 @@ struct WorldsView: View {
                 }
                 if !settings.welcomed && !drawerOpen {
                     Color.black.opacity(0.4).ignoresSafeArea().transition(.opacity)
-                    WelcomeCard().transition(.scale(scale: 0.95).combined(with: .opacity))
+                    TourCard().transition(.scale(scale: 0.95).combined(with: .opacity))
                 }
                 if settings.welcomed && !settings.setupDone && !drawerOpen {
                     Color.black.opacity(0.4).ignoresSafeArea().transition(.opacity)

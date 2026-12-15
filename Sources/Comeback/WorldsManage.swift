@@ -187,6 +187,10 @@ struct SettingsDrawer: View {
                         .buttonStyle(.plain).help("Close")
                 }
 
+                section("HELP") {
+                    Button("Take the guided tour again") { withAnimation(.smooth) { model.closePanels(); settings.welcomed = false } }
+                }
+
                 section("PERMISSIONS") {
                     Text("Comeback asks only for what it needs, and everything stays on this Mac.").font(.caption).foregroundStyle(.white.opacity(0.5))
                     Button("Review permissions and setup") { withAnimation(.smooth) { model.closePanels(); settings.setupDone = false } }
@@ -303,38 +307,3 @@ struct SettingsDrawer: View {
     }
 }
 
-// MARK: welcome (first run)
-struct WelcomeCard: View {
-    @EnvironmentObject var settings: SettingsStore
-    @EnvironmentObject var model: WorldsModel
-    @EnvironmentObject var worlds: WorldStore
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Welcome to Comeback").font(.system(size: 26, weight: .bold, design: .serif)).foregroundStyle(.white)
-            Text("A to-do app that never punishes you for a missed day.").font(.system(.callout, design: .serif)).italic().foregroundStyle(.white.opacity(0.65))
-            tip("bolt.fill", "Add tasks from the bolt in your menu bar", "Type, press Return. Use #world, @when and /action to go faster.")
-            tip("diamond.fill", "Your worlds grow as you do real work", "Starting a task for two minutes already counts. Nothing ever shrinks.")
-            tip("plus.circle.fill", "Make it yours", "Add a world for each thing you care about. Rename or remove them any time; nothing is ever lost.")
-            HStack {
-                Button("Add my first world") { settings.welcomed = true; withAnimation(.smooth) { model.closePanels(); model.creating = true } }
-                    .buttonStyle(.borderedProminent).tint(Mystic.goldDeep)
-                Button("Got it") { withAnimation(.smooth) { settings.welcomed = true } }
-            }
-        }
-        .padding(22).frame(maxWidth: 440)
-        .background(RoundedRectangle(cornerRadius: 22).fill(.black.opacity(0.85)))
-        .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Mystic.gold.opacity(0.8), lineWidth: 1.2))
-        .shadow(color: .black.opacity(0.6), radius: 30)
-    }
-
-    private func tip(_ symbol: String, _ title: String, _ body: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).foregroundStyle(Mystic.gold).frame(width: 22)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(.callout, design: .serif).weight(.semibold)).foregroundStyle(.white)
-                Text(body).font(.caption).foregroundStyle(.white.opacity(0.6))
-            }
-        }
-    }
-}

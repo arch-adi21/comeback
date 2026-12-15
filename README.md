@@ -7,10 +7,38 @@ and a friendly hero levels up with you. Nothing ever shrinks.
 Free and open source (code: MIT, all art: CC0). No account, no network, no tracking.
 
 ## Install
-1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into your **Applications** folder.
+1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into **Applications**.
 2. The first time, **right-click Comeback, choose Open**, then Open again. (This build is signed by its author, not by Apple, so macOS asks once. You can also run `xattr -dr com.apple.quarantine /Applications/Comeback.app`.)
 3. Look for the **bolt** in your menu bar. Requires macOS 15 or newer.
 4. On first launch a **Set up Comeback** card offers each permission (Notifications, Calendar, Wi-Fi name, Accessibility, open at login) with the reason beside it. Everything is optional; allow all in one click, or skip and change your mind later in Settings.
+
+## Getting started (first-time guide)
+**1. Install.** Open `Comeback.dmg`, drag Comeback onto Applications. The first time: right-click the app, choose **Open**, then **Open** again (macOS asks once for apps not from the App Store). Needs macOS 15 or newer.
+
+**2. Take the tour.** The Worlds window opens by itself with a six-step guided tour: how to add a task, what worlds are, how your hero levels up, what focus tracking does, and where everything lives. There is a real box to try your first task in. Skip any time; Settings (gear) has "Take the guided tour again".
+
+**3. Choose your permissions.** A "Set up Comeback" card follows. Each permission has its reason beside it, a status that turns green, and an Allow button, or one button for all. Every one is optional:
+
+| Permission | What it is for | If you skip it |
+|---|---|---|
+| Notifications | Gentle reminders for due tasks | No reminders pop up |
+| Calendar | Meeting times only, so it stays quiet in calls | It cannot see meetings |
+| Location | Reads the Wi-Fi name to tell office from home | No office or home awareness |
+| Accessibility | Reads the window title to tell work from distraction | Judged by app name only |
+| Open at login | Starts quietly in the menu bar | You open it yourself |
+
+Microphone and camera are never requested. After allowing Accessibility, macOS may need Comeback restarted once: quit it from the menu bar bolt and open it again.
+
+**4. Add your first task.** Click the **bolt** in the menu bar (top right), type `write report #work @tomorrow 5pm`, press Return. Starting it earns XP, finishing earns more.
+
+**5. Make it yours.** Press **Worlds** to see your hero and worlds. Press the **+** card to add a world; open the gear to name and choose your hero.
+
+**Something not working?**
+- *"Comeback can't be opened":* right-click the app, Open, Open.
+- *No bolt in the menu bar:* open Comeback from Applications; on a notch Mac a crowded menu bar can hide it, so quit a few menu bar apps.
+- *Focus card says tracking is off or titles are missing:* System Settings, Privacy & Security, Accessibility, switch Comeback on, then restart it.
+- *Start fresh:* quit Comeback and delete `~/Library/Application Support/Comeback`. Your data lives only there. Settings has Backup and Restore.
+- *Uninstall:* turn off Open at login in the tour card or Settings, then drag Comeback to the Trash.
 
 ## First minute
 - Click the bolt. Type a task and press Return. Try: `write report #work @tomorrow 5pm`

@@ -4,7 +4,5 @@ dist/
 .DS_Store
 *.log
 Art/previews/
-Art/catalog/*/
-!Art/catalog/dist/
-Art/catalog/rejected.json
+Art/catalog/demo/
 Art/icon/Comeback.iconset/
