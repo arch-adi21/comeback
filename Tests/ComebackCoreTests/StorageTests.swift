@@ -1,0 +1,191 @@
+import Testing
+import Foundation
+@testable import ComebackCore
+
+@Suite struct StorageTests {
+    var utc: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)                        // a fixed "now"
+    func day(_ n: Int) -> Date { t0.addingTimeInterval(Double(n) * 86400) }
+    func dir() -> URL {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent("st-\(UUID().uuidString)")
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d
+    }
+    func store(_ d: URL, now: @escaping () -> Date) -> GameStore { GameStore(fileURL: d.appendingPathComponent("game.json"), now: now, calendar: utc) }
+    func lines(_ url: URL) -> Int { ((try? String(contentsOf: url, encoding: .utf8)) ?? "").split(separator: "\n").count }
+
+    // ---- journal ----
+    @Test func eachAwardAppendsOneSmallLineAndNeverRewritesTheSnapshot() throws {
+        let d = dir(); let g = store(d) { self.t0 }
+        g.taskStarted(TodoTask(title: "a", world: .atlas))
+        let snapAfterFirst = try? Data(contentsOf: d.appendingPathComponent("game.json"))
+        for _ in 0..<50 { g.taskStarted(TodoTask(title: "b", world: .atlas)) }
+        #expect(lines(d.appendingPathComponent("game.log")) == 51)
+        #expect((try? Data(contentsOf: d.appendingPathComponent("game.json"))) == snapAfterFirst)        // untouched
+        let size = (try FileManager.default.attributesOfItem(atPath: d.appendingPathComponent("game.log").path)[.size] as? Int) ?? 0
+        #expect(size / 51 < 140)                                                                         // about 100 bytes an event
+    }
+    @Test func everythingSurvivesARestartFromTheJournal() {
+        let d = dir()
+        let a = store(d) { self.t0 }
+        a.taskStarted(TodoTask(title: "x", world: .atlas)); a.taskCompleted(TodoTask(title: "x", world: .atlas)); a.taskStarted(TodoTask(title: "y", world: .work))
+        let b = store(d) { self.t0 }
+        #expect(b.totalXP == a.totalXP && b.xp(.atlas) == 25 && b.xp(.work) == 10 && b.events.count == 3)
+        #expect(b.lastActivity(.atlas) != nil && b.winsByDay(days: 3) == a.winsByDay(days: 3))
+    }
+    @Test func aHalfWrittenLastLineFromACrashIsIgnored() throws {
+        let d = dir()
+        let a = store(d) { self.t0 }
+        a.taskStarted(TodoTask(title: "x", world: .atlas))
+        let h = try FileHandle(forWritingTo: d.appendingPathComponent("game.log")); _ = try h.seekToEnd()
+        try h.write(contentsOf: Data("{\"date\":\"2027-01-1".utf8)); try h.close()                   // power cut mid-write
+        let b = store(d) { self.t0 }
+        #expect(b.totalXP == 10 && b.events.count == 1)
+    }
+    @Test func theJournalFoldsIntoASnapshotWhenItGrowsLong() {
+        let d = dir(); let g = store(d) { self.t0 }
+        for _ in 0..<(GameStore.compactAfterLines + 5) { g.taskStarted(TodoTask(title: "x", world: .life)) }
+        #expect(lines(d.appendingPathComponent("game.log")) < 10)                                        // restarted after the snapshot
+        let again = store(d) { self.t0 }
+        #expect(again.totalXP == g.totalXP && again.totalXP == (GameStore.compactAfterLines + 5) * XPRules.start)
+    }
+
+    // ---- migration and compaction never lose anything ----
+    @Test func theOriginalBigFileMigratesWithEveryTotalIntact() throws {
+        let d = dir()
+        let iso = ISO8601DateFormatter()
+        var json = "["; var expectAtlas = 0, expectWork = 0
+        for i in 0..<400 {                                                      // 400 days of history, two events a day
+            let when = iso.string(from: day(-i)); let a = 10 + i % 5
+            json += (i == 0 ? "" : ",") + "{\"date\":\"\(when)\",\"world\":\"atlas\",\"amount\":\(a),\"reason\":\"start\"},{\"date\":\"\(when)\",\"world\":\"work\",\"amount\":7,\"reason\":\"focus\"}"
+            expectAtlas += a; expectWork += 7
+        }
+        json += "]"
+        try json.write(to: d.appendingPathComponent("game.json"), atomically: true, encoding: .utf8)
+        let g = store(d) { self.t0 }
+        #expect(g.xp(.atlas) == expectAtlas && g.xp(.work) == expectWork && g.totalXP == expectAtlas + expectWork)
+        #expect(g.events.count < 400 * 2 && g.events.count > 80 * 2 - 10)                               // only the recent window is listed now
+        #expect(g.lastActivity(.atlas) == day(0))
+        let snap = try Data(contentsOf: d.appendingPathComponent("game.json"))
+        #expect(String(data: snap, encoding: .utf8)?.contains("\"baseTotals\"") == true)                // rewritten in the new format
+        let g2 = store(d) { self.t0 }
+        #expect(g2.totalXP == g.totalXP && g2.xp(.atlas) == expectAtlas && g2.events.count == g.events.count)
+    }
+    @Test func compactionKeepsTheStreakTheWinHistoryAndTheComebackRule() throws {
+        let d = dir()
+        var now = day(-200)
+        let a = store(d) { now }
+        for w in 0..<30 { for k in 0..<3 { now = day(-200 + w * 7 + k); a.taskStarted(TodoTask(title: "x", world: .life)) } }   // 30 steady weeks, long ago
+        now = t0
+        let before = (a.streak, a.xp(.life), a.lastWin)
+        let b = store(d) { now }                                                  // reopening folds the old events away
+        #expect(b.events.count < a.events.count)
+        #expect(b.streak == a.streak && b.xp(.life) == before.1 && b.lastWin == before.2)
+        b.taskStarted(TodoTask(title: "back", world: .life))                      // 200 days away: comeback bonus still applies
+        #expect(b.events.contains { $0.reason == .comeback })
+    }
+    @Test func theStreakCacheNeverGoesStale() {
+        let d = dir(); var now = t0
+        let g = store(d) { now }
+        #expect(g.streak.weeks == 0)
+        for _ in 0..<3 { g.taskStarted(TodoTask(title: "x", world: .life)) }     // three wins this week
+        #expect(g.streak.weeks == 1)
+        now = day(14)                                                             // two weeks later: the day changed, so recompute
+        #expect(g.streak.weeks >= 0)
+        #expect(g.streak == WeeklyStreak.compute(winDates: g.events.filter(\.isWin).map(\.date), now: now, calendar: utc))
+    }
+    @Test func theDailyCapsStillHoldAcrossRestartsAndNewDays() {
+        let d = dir(); var now = t0
+        let a = store(d) { now }
+        for _ in 0..<150 { a.focused(seconds: 60, world: .atlas) }
+        #expect(a.focusXPToday(.atlas) == XPRules.focusXPCapPerWorldPerDay)
+        for _ in 0..<5 { a.deepWork(world: .atlas) }
+        let b = store(d) { now }                                                  // restart the same day
+        #expect(b.focusXPToday(.atlas) == XPRules.focusXPCapPerWorldPerDay)
+        b.deepWork(world: .atlas)
+        #expect(b.events.filter { $0.reason == .deepWork }.count == XPRules.deepWorkBonusesPerDay)
+        now = day(1)                                                              // a new day pays again
+        #expect(b.focusXPToday(.atlas) == 0)
+        b.focused(seconds: 120, world: .atlas)
+        #expect(b.focusXPToday(.atlas) == 2)
+    }
+    @Test func chartDataIsCachedAndStillCorrect() {
+        let d = dir(); var now = t0
+        let g = store(d) { now }
+        g.taskStarted(TodoTask(title: "x", world: .atlas))
+        let a = g.xpByDay(days: 7), b = g.xpByDay(days: 7)
+        #expect(a == b && a.count == 1 && g.winsByDay(days: 7).last == 1)
+        g.taskCompleted(TodoTask(title: "x", world: .atlas))
+        #expect(g.xpByDay(days: 7).first?.amount == 25)                           // the cache noticed the new event
+        now = day(2)
+        #expect(g.winsByDay(days: 7).last == 0 && g.winsByDay(days: 7)[4] == 2)   // two days on: today empty, the two wins (start and finish) slid back
+    }
+
+    // ---- tasks ----
+    @Test func oldFinishedTasksMoveToAnArchiveAndNothingIsLost() throws {
+        let d = dir(); var now = t0
+        let s = TaskStore(fileURL: d.appendingPathComponent("tasks.json"), now: { now }, calendar: utc)
+        let old = s.add(parsed: ParsedTask(title: "ancient", world: .life))
+        s.complete(old.id)
+        now = day(30); let mid = s.add(parsed: ParsedTask(title: "recent", world: .life)); s.complete(mid.id)
+        now = day(70)                                                             // "ancient" finished 70 days ago, "recent" 40
+        let keep = s.add(parsed: ParsedTask(title: "open", world: .life))
+        #expect(s.archiveOld() == 1)
+        #expect(Set(s.tasks.map(\.title)) == ["recent", "open"])
+        _ = keep
+        #expect(FileManager.default.fileExists(atPath: d.appendingPathComponent("tasks-archive.json").path))
+        let again = TaskStore(fileURL: d.appendingPathComponent("tasks.json"), now: { now }, calendar: utc)
+        #expect(Set(again.tasks.map(\.title)) == ["recent", "open"])
+    }
+    @Test func taskQueriesAreCachedAndAlwaysFresh() {
+        let d = dir(); var now = t0
+        let s = TaskStore(fileURL: d.appendingPathComponent("tasks.json"), now: { now }, calendar: utc)
+        let a = s.add(parsed: ParsedTask(title: "a", world: .life))
+        #expect(s.openTasks.count == 1 && s.winsToday(calendar: utc) == 0)
+        s.start(a.id)
+        #expect(s.winsToday(calendar: utc) == 1)                                  // the cache noticed the change
+        s.complete(a.id)
+        #expect(s.openTasks.isEmpty && s.winsToday(calendar: utc) == 2)
+        now = day(1)
+        #expect(s.winsToday(calendar: utc) == 0)                                  // a new day starts at zero
+    }
+
+    // ---- backup covers the new files ----
+    @Test func backupIncludesTheJournalAndTheTaskArchive() throws {
+        let d = dir(); let g = store(d) { self.t0 }
+        g.taskStarted(TodoTask(title: "x", world: .atlas))
+        try "[]".write(to: d.appendingPathComponent("tasks.json"), atomically: true, encoding: .utf8)
+        try "[]".write(to: d.appendingPathComponent("tasks-archive.json"), atomically: true, encoding: .utf8)
+        let out = try Backup.export(dataDir: d, to: dir())
+        let names = Set(try FileManager.default.contentsOfDirectory(atPath: out.path))
+        #expect(names.isSuperset(of: ["game.log", "tasks.json", "tasks-archive.json"]))       // a young store has a journal and no snapshot yet
+        #expect(try Backup.validate(out).contains("game.log"))                    // the journal is lines, and must not fail validation
+        let target = dir()
+        try Backup.restore(from: out, to: target)
+        #expect(store(target) { self.t0 }.totalXP == 10)
+    }
+}
+
+@Suite struct SetupFlagTests {
+    @Test func freshInstallSeesSetupButExistingInstallDoesNot() throws {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent("su-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        let url = d.appendingPathComponent("settings.json")
+        let fresh = SettingsStore(fileURL: url)
+        #expect(fresh.setupDone == false)
+        fresh.setupDone = true
+        #expect(SettingsStore(fileURL: url).setupDone == true)                          // remembered
+        let old = d.appendingPathComponent("old.json")                                  // a file from before this feature
+        try Data(#"{"sensingEnabled":true,"places":{"officeNetworks":[],"homeNetworks":[],"officeDays":{}}}"#.utf8).write(to: old)
+        let existing = SettingsStore(fileURL: old)
+        #expect(existing.setupDone == true && existing.welcomed == true)               // never nags a current user
+    }
+}
+
+@Suite struct OldWorldFileTests {
+    @Test func anOldFormatWorldsFileStillFindsItsPictures() throws {
+        let json = #"[{"id":"mine","name":"Mine","tagline":"x","aliases":["mine"],"keywords":[],"order":0,"archived":false,"style":"atlas"}]"#
+        let w = try JSONDecoder().decode([WorldInfo].self, from: Data(json.utf8))
+        #expect(w[0].lookID == "legacy/atlas")
+        #expect(LookCatalog.shared.entry("legacy/atlas") != nil && LookCatalog.shared.entry("legacy/nova") != nil && LookCatalog.shared.entry("legacy/orbit") != nil)
+    }
+}

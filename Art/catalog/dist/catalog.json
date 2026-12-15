@@ -1,0 +1,6038 @@
+[
+{
+"id": "creatures-000",
+"name": "Dancing Serpent",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "creatures-001",
+"name": "Radiant Fox",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "creatures-002",
+"name": "Amber Stag",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "creatures-004",
+"name": "Secret Golem",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "creatures-005",
+"name": "Frosted Griffin",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "creatures-006",
+"name": "Iron Whale",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "creatures-007",
+"name": "Eternal Wolf",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "creatures-008",
+"name": "Fallen Owl",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "creatures-009",
+"name": "Sunken Tortoise",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "creatures-010",
+"name": "Wild Octopus",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "creatures-011",
+"name": "Grand Phoenix",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "creatures-013",
+"name": "Ancient Fox",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "creatures-014",
+"name": "Lucky Stag",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "creatures-015",
+"name": "Bright Dragon",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "creatures-016",
+"name": "Curious Golem",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "creatures-017",
+"name": "Cinder Griffin",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "creatures-018",
+"name": "Gentle Whale",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "creatures-019",
+"name": "Jade Wolf",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "creatures-020",
+"name": "Silent Owl",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "creatures-021",
+"name": "Whispering Tortoise",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "creatures-022",
+"name": "Misty Octopus",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "creatures-023",
+"name": "Roaring Phoenix",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "creatures-025",
+"name": "Azure Fox",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "creatures-026",
+"name": "Crystal Stag",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "creatures-028",
+"name": "Wandering Golem",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "creatures-029",
+"name": "Velvet Griffin",
+"family": "creatures",
+"kind": "world",
+"tags": [
+"creature",
+"statue",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "crystals-000",
+"name": "Jade Cluster",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "crystals-001",
+"name": "Silent Orb",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "crystals-002",
+"name": "Whispering Prism",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "crystals-003",
+"name": "Misty Well",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "crystals-004",
+"name": "Roaring Geode",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "crystals-005",
+"name": "Hollow Lantern",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "crystals-006",
+"name": "Azure Fountain",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "crystals-007",
+"name": "Crystal Spring",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "crystals-008",
+"name": "Patient Cluster",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "crystals-009",
+"name": "Wandering Orb",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "crystals-010",
+"name": "Velvet Prism",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "crystals-011",
+"name": "Hidden Well",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "crystals-012",
+"name": "Rising Geode",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "crystals-013",
+"name": "Verdant Lantern",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "crystals-014",
+"name": "Moonlit Fountain",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "crystals-015",
+"name": "Little Spring",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "crystals-016",
+"name": "Forgotten Cluster",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "crystals-017",
+"name": "Starlit Orb",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "crystals-018",
+"name": "Drifting Prism",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "crystals-019",
+"name": "Sleepy Well",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "crystals-020",
+"name": "Tranquil Geode",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "crystals-021",
+"name": "Quiet Lantern",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "crystals-022",
+"name": "Brave Fountain",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "crystals-023",
+"name": "Dusky Spring",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "crystals-024",
+"name": "Ember Cluster",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "crystals-025",
+"name": "Mirror Orb",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "crystals-026",
+"name": "Stormy Prism",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "crystals-027",
+"name": "Opal Well",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "crystals-028",
+"name": "Gilded Geode",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "crystals-029",
+"name": "Crimson Lantern",
+"family": "crystals",
+"kind": "world",
+"tags": [
+"crystal",
+"magic",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "islands-000",
+"name": "Gilded Crag",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "islands-001",
+"name": "Crimson Cascade",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "islands-002",
+"name": "Golden Atoll",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "islands-003",
+"name": "Dancing Mesa",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "islands-004",
+"name": "Radiant Peak",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "islands-005",
+"name": "Amber Volcano",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "islands-006",
+"name": "Thorned Isle",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "islands-007",
+"name": "Secret Reef",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "islands-008",
+"name": "Frosted Crag",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "islands-009",
+"name": "Iron Cascade",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "islands-010",
+"name": "Eternal Atoll",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "islands-011",
+"name": "Fallen Mesa",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "islands-012",
+"name": "Sunken Peak",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "islands-013",
+"name": "Wild Volcano",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "islands-014",
+"name": "Grand Isle",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "islands-015",
+"name": "Blazing Reef",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "islands-016",
+"name": "Ancient Crag",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "islands-017",
+"name": "Lucky Cascade",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "islands-018",
+"name": "Bright Atoll",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "islands-019",
+"name": "Curious Mesa",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "islands-020",
+"name": "Cinder Peak",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "islands-021",
+"name": "Gentle Volcano",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "islands-022",
+"name": "Jade Isle",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "islands-023",
+"name": "Silent Reef",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "islands-024",
+"name": "Whispering Crag",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "islands-025",
+"name": "Misty Cascade",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "islands-026",
+"name": "Roaring Atoll",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "islands-027",
+"name": "Hollow Mesa",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "islands-028",
+"name": "Azure Peak",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "islands-029",
+"name": "Crystal Volcano",
+"family": "islands",
+"kind": "world",
+"tags": [
+"island",
+"landscape",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "knights-000",
+"name": "Gentle Viking",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "knights-002",
+"name": "Silent Sentinel",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "knights-003",
+"name": "Whispering Samurai",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "knights-004",
+"name": "Misty Warden",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "knights-005",
+"name": "Roaring Gladiator",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "knights-009",
+"name": "Patient Knight",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "knights-010",
+"name": "Wandering Sentinel",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "knights-014",
+"name": "Verdant Paladin",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "knights-015",
+"name": "Moonlit Champion",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "knights-019",
+"name": "Drifting Samurai",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "knights-021",
+"name": "Tranquil Gladiator",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "knights-022",
+"name": "Quiet Paladin",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "knights-024",
+"name": "Dusky Viking",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "knights-025",
+"name": "Ember Knight",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "knights-027",
+"name": "Stormy Samurai",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "knights-029",
+"name": "Gilded Gladiator",
+"family": "knights",
+"kind": "avatar",
+"tags": [
+"avatar",
+"warrior",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "machines-000",
+"name": "Golden Engine",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "machines-001",
+"name": "Dancing Observatory",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "machines-002",
+"name": "Radiant Foundry",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "machines-003",
+"name": "Amber Windmill",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "machines-004",
+"name": "Thorned Forge",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "machines-005",
+"name": "Secret Orrery",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "machines-006",
+"name": "Frosted Airship",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "machines-007",
+"name": "Iron Loom",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "machines-008",
+"name": "Eternal Engine",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "machines-009",
+"name": "Fallen Observatory",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "machines-010",
+"name": "Sunken Foundry",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "machines-011",
+"name": "Wild Windmill",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "machines-012",
+"name": "Grand Forge",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "machines-013",
+"name": "Blazing Orrery",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "machines-014",
+"name": "Ancient Airship",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "machines-015",
+"name": "Lucky Loom",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "machines-016",
+"name": "Bright Engine",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "machines-017",
+"name": "Curious Observatory",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "machines-018",
+"name": "Cinder Foundry",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "machines-019",
+"name": "Gentle Windmill",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "machines-020",
+"name": "Jade Forge",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "machines-021",
+"name": "Silent Orrery",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "machines-022",
+"name": "Whispering Airship",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "machines-023",
+"name": "Misty Loom",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "machines-024",
+"name": "Roaring Engine",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "machines-025",
+"name": "Hollow Observatory",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "machines-026",
+"name": "Azure Foundry",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "machines-027",
+"name": "Crystal Windmill",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "machines-028",
+"name": "Patient Forge",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "machines-029",
+"name": "Wandering Orrery",
+"family": "machines",
+"kind": "world",
+"tags": [
+"machine",
+"craft",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "mages-000",
+"name": "Dancing Warlock",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "mages-001",
+"name": "Radiant Alchemist",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "mages-002",
+"name": "Amber Witch",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "mages-003",
+"name": "Thorned Oracle",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "mages-004",
+"name": "Secret Druid",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "mages-005",
+"name": "Frosted Mage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "mages-006",
+"name": "Iron Bard",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "mages-007",
+"name": "Eternal Sage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "mages-008",
+"name": "Fallen Warlock",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "mages-009",
+"name": "Sunken Alchemist",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "mages-010",
+"name": "Wild Witch",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "mages-011",
+"name": "Grand Oracle",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "mages-012",
+"name": "Blazing Druid",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "mages-013",
+"name": "Ancient Mage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "mages-014",
+"name": "Lucky Bard",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "mages-015",
+"name": "Bright Sage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "mages-016",
+"name": "Curious Warlock",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "mages-017",
+"name": "Cinder Alchemist",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "mages-018",
+"name": "Gentle Witch",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "mages-019",
+"name": "Jade Oracle",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "mages-020",
+"name": "Silent Druid",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "mages-021",
+"name": "Whispering Mage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "mages-022",
+"name": "Misty Bard",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "mages-023",
+"name": "Roaring Sage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "mages-024",
+"name": "Hollow Warlock",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "mages-025",
+"name": "Azure Alchemist",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "mages-026",
+"name": "Crystal Witch",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "mages-027",
+"name": "Patient Oracle",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "mages-028",
+"name": "Wandering Druid",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "mages-029",
+"name": "Velvet Mage",
+"family": "mages",
+"kind": "avatar",
+"tags": [
+"avatar",
+"mage",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "portals-000",
+"name": "Golden Mirror",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "portals-001",
+"name": "Dancing Threshold",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "portals-002",
+"name": "Radiant Gate",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "portals-003",
+"name": "Amber Passage",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "portals-004",
+"name": "Thorned Arch",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "portals-005",
+"name": "Secret Ring",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "portals-006",
+"name": "Frosted Doorway",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "portals-007",
+"name": "Iron Portal",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "portals-008",
+"name": "Eternal Mirror",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "portals-009",
+"name": "Fallen Threshold",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "portals-010",
+"name": "Sunken Gate",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "portals-011",
+"name": "Wild Passage",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "portals-013",
+"name": "Blazing Ring",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "portals-014",
+"name": "Ancient Doorway",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "portals-015",
+"name": "Lucky Portal",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "portals-016",
+"name": "Bright Mirror",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "portals-017",
+"name": "Curious Threshold",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "portals-018",
+"name": "Cinder Gate",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "portals-019",
+"name": "Gentle Passage",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "portals-020",
+"name": "Jade Arch",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "portals-021",
+"name": "Silent Ring",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "portals-022",
+"name": "Whispering Doorway",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "portals-023",
+"name": "Misty Portal",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "portals-024",
+"name": "Roaring Mirror",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "portals-025",
+"name": "Hollow Threshold",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "portals-026",
+"name": "Azure Gate",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "portals-027",
+"name": "Crystal Passage",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "portals-028",
+"name": "Patient Arch",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "portals-029",
+"name": "Wandering Ring",
+"family": "portals",
+"kind": "world",
+"tags": [
+"portal",
+"gate",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "rangers-000",
+"name": "Rising Aviator",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "rangers-001",
+"name": "Verdant Rogue",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "rangers-002",
+"name": "Moonlit Scout",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "rangers-003",
+"name": "Little Explorer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "rangers-004",
+"name": "Forgotten Ranger",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "rangers-005",
+"name": "Starlit Monk",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "rangers-006",
+"name": "Drifting Pirate",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "rangers-007",
+"name": "Sleepy Tinkerer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "rangers-008",
+"name": "Tranquil Aviator",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "rangers-009",
+"name": "Quiet Rogue",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "rangers-010",
+"name": "Brave Scout",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "rangers-011",
+"name": "Dusky Explorer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "rangers-012",
+"name": "Ember Ranger",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "rangers-013",
+"name": "Mirror Monk",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "rangers-014",
+"name": "Stormy Pirate",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "rangers-015",
+"name": "Opal Tinkerer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "rangers-016",
+"name": "Gilded Aviator",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "rangers-017",
+"name": "Crimson Rogue",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "rangers-018",
+"name": "Golden Scout",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "rangers-019",
+"name": "Dancing Explorer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "rangers-020",
+"name": "Radiant Ranger",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "rangers-021",
+"name": "Amber Monk",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "rangers-022",
+"name": "Thorned Pirate",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "rangers-023",
+"name": "Secret Tinkerer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "rangers-024",
+"name": "Frosted Aviator",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "rangers-025",
+"name": "Iron Rogue",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "rangers-026",
+"name": "Eternal Scout",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "rangers-027",
+"name": "Fallen Explorer",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "rangers-028",
+"name": "Sunken Ranger",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "rangers-029",
+"name": "Wild Monk",
+"family": "rangers",
+"kind": "avatar",
+"tags": [
+"avatar",
+"explorer",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "shrines-000",
+"name": "Forgotten Pyramid",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "shrines-001",
+"name": "Starlit Ziggurat",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "shrines-002",
+"name": "Drifting Shrine",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "shrines-003",
+"name": "Sleepy Altar",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "shrines-004",
+"name": "Tranquil Pagoda",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "shrines-005",
+"name": "Quiet Cloister",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "shrines-006",
+"name": "Brave Sanctum",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "shrines-007",
+"name": "Dusky Temple",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "shrines-008",
+"name": "Ember Pyramid",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "shrines-009",
+"name": "Mirror Ziggurat",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "shrines-010",
+"name": "Stormy Shrine",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "shrines-011",
+"name": "Opal Altar",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "shrines-013",
+"name": "Crimson Cloister",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "shrines-014",
+"name": "Golden Sanctum",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "shrines-015",
+"name": "Dancing Temple",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "shrines-016",
+"name": "Radiant Pyramid",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "shrines-017",
+"name": "Amber Ziggurat",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "shrines-018",
+"name": "Thorned Shrine",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "shrines-019",
+"name": "Secret Altar",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "shrines-020",
+"name": "Frosted Pagoda",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "shrines-021",
+"name": "Iron Cloister",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "shrines-022",
+"name": "Eternal Sanctum",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "shrines-023",
+"name": "Fallen Temple",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "shrines-024",
+"name": "Sunken Pyramid",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "shrines-025",
+"name": "Wild Ziggurat",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "shrines-026",
+"name": "Grand Shrine",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "shrines-027",
+"name": "Blazing Altar",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "shrines-029",
+"name": "Lucky Cloister",
+"family": "shrines",
+"kind": "world",
+"tags": [
+"shrine",
+"temple",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "spirits-000",
+"name": "Bright Sprite",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "spirits-001",
+"name": "Curious Wisp",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "spirits-002",
+"name": "Cinder Slime",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "spirits-003",
+"name": "Gentle Familiar",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "spirits-004",
+"name": "Jade Elemental",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "spirits-005",
+"name": "Silent Robo",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "spirits-006",
+"name": "Whispering Critter",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "spirits-007",
+"name": "Misty Cub",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "spirits-008",
+"name": "Roaring Sprite",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "spirits-009",
+"name": "Hollow Wisp",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "spirits-010",
+"name": "Azure Slime",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "spirits-011",
+"name": "Crystal Familiar",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "spirits-012",
+"name": "Patient Elemental",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "spirits-013",
+"name": "Wandering Robo",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "spirits-014",
+"name": "Velvet Critter",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "spirits-015",
+"name": "Hidden Cub",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "spirits-016",
+"name": "Rising Sprite",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "spirits-017",
+"name": "Verdant Wisp",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "spirits-018",
+"name": "Moonlit Slime",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "spirits-019",
+"name": "Little Familiar",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "spirits-020",
+"name": "Forgotten Elemental",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "spirits-021",
+"name": "Starlit Robo",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "spirits-022",
+"name": "Drifting Critter",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "spirits-023",
+"name": "Sleepy Cub",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "spirits-024",
+"name": "Tranquil Sprite",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "spirits-025",
+"name": "Quiet Wisp",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "spirits-026",
+"name": "Brave Slime",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "spirits-027",
+"name": "Dusky Familiar",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "spirits-028",
+"name": "Ember Elemental",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "spirits-029",
+"name": "Mirror Robo",
+"family": "spirits",
+"kind": "avatar",
+"tags": [
+"avatar",
+"creature",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "towers-000",
+"name": "Starlit Turret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "towers-001",
+"name": "Drifting Minaret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "towers-002",
+"name": "Sleepy Keep",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "towers-003",
+"name": "Tranquil Belfry",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "towers-004",
+"name": "Quiet Watchtower",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "towers-005",
+"name": "Brave Spire",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "towers-006",
+"name": "Dusky Obelisk",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "towers-007",
+"name": "Ember Beacon",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "towers-008",
+"name": "Mirror Turret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "towers-009",
+"name": "Stormy Minaret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "towers-010",
+"name": "Opal Keep",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "towers-011",
+"name": "Gilded Belfry",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "towers-012",
+"name": "Crimson Watchtower",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "towers-013",
+"name": "Golden Spire",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "towers-014",
+"name": "Dancing Obelisk",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "towers-015",
+"name": "Radiant Beacon",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "towers-016",
+"name": "Amber Turret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+},
+{
+"id": "towers-017",
+"name": "Thorned Minaret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "towers-018",
+"name": "Secret Keep",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "towers-019",
+"name": "Frosted Belfry",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"citrine"
+],
+"accent": [
+1.0,
+0.797,
+0.22
+],
+"palette": "Citrine",
+"stages": 5
+},
+{
+"id": "towers-020",
+"name": "Iron Watchtower",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "towers-021",
+"name": "Eternal Spire",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "towers-022",
+"name": "Fallen Obelisk",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "towers-023",
+"name": "Sunken Beacon",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "towers-024",
+"name": "Wild Turret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "towers-025",
+"name": "Grand Minaret",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "towers-026",
+"name": "Blazing Keep",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "towers-027",
+"name": "Ancient Belfry",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "towers-028",
+"name": "Lucky Watchtower",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "towers-029",
+"name": "Bright Spire",
+"family": "towers",
+"kind": "world",
+"tags": [
+"tower",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "trees-000",
+"name": "Stormy Grove",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "trees-001",
+"name": "Opal Orchard",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "trees-002",
+"name": "Gilded Mushroom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "trees-003",
+"name": "Crimson Bloom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "trees-004",
+"name": "Golden Vine",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "trees-006",
+"name": "Radiant Tree",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"ember"
+],
+"accent": [
+1.0,
+0.407,
+0.22
+],
+"palette": "Ember",
+"stages": 5
+},
+{
+"id": "trees-007",
+"name": "Amber Coral",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"amber"
+],
+"accent": [
+1.0,
+0.602,
+0.22
+],
+"palette": "Amber",
+"stages": 5
+},
+{
+"id": "trees-009",
+"name": "Secret Orchard",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"moss"
+],
+"accent": [
+1.0,
+0.992,
+0.22
+],
+"palette": "Moss",
+"stages": 5
+},
+{
+"id": "trees-010",
+"name": "Frosted Mushroom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"jade"
+],
+"accent": [
+0.813,
+1.0,
+0.22
+],
+"palette": "Jade",
+"stages": 5
+},
+{
+"id": "trees-011",
+"name": "Iron Bloom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"mint"
+],
+"accent": [
+0.618,
+1.0,
+0.22
+],
+"palette": "Mint",
+"stages": 5
+},
+{
+"id": "trees-012",
+"name": "Eternal Vine",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"teal"
+],
+"accent": [
+0.423,
+1.0,
+0.22
+],
+"palette": "Teal",
+"stages": 5
+},
+{
+"id": "trees-013",
+"name": "Fallen Bonsai",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"glacier"
+],
+"accent": [
+0.228,
+1.0,
+0.22
+],
+"palette": "Glacier",
+"stages": 5
+},
+{
+"id": "trees-014",
+"name": "Sunken Tree",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"azure"
+],
+"accent": [
+0.22,
+1.0,
+0.407
+],
+"palette": "Azure",
+"stages": 5
+},
+{
+"id": "trees-015",
+"name": "Wild Coral",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"sapphire"
+],
+"accent": [
+0.22,
+1.0,
+0.602
+],
+"palette": "Sapphire",
+"stages": 5
+},
+{
+"id": "trees-016",
+"name": "Grand Grove",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"indigo"
+],
+"accent": [
+0.22,
+1.0,
+0.797
+],
+"palette": "Indigo",
+"stages": 5
+},
+{
+"id": "trees-017",
+"name": "Blazing Orchard",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"violet"
+],
+"accent": [
+0.22,
+1.0,
+0.992
+],
+"palette": "Violet",
+"stages": 5
+},
+{
+"id": "trees-018",
+"name": "Ancient Mushroom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"orchid"
+],
+"accent": [
+0.22,
+0.813,
+1.0
+],
+"palette": "Orchid",
+"stages": 5
+},
+{
+"id": "trees-019",
+"name": "Lucky Bloom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"rose"
+],
+"accent": [
+0.22,
+0.618,
+1.0
+],
+"palette": "Rose",
+"stages": 5
+},
+{
+"id": "trees-020",
+"name": "Bright Vine",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"ruby"
+],
+"accent": [
+0.22,
+0.423,
+1.0
+],
+"palette": "Ruby",
+"stages": 5
+},
+{
+"id": "trees-021",
+"name": "Curious Bonsai",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"crimson"
+],
+"accent": [
+0.22,
+0.228,
+1.0
+],
+"palette": "Crimson",
+"stages": 5
+},
+{
+"id": "trees-022",
+"name": "Cinder Tree",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"sunset"
+],
+"accent": [
+0.407,
+0.22,
+1.0
+],
+"palette": "Sunset",
+"stages": 5
+},
+{
+"id": "trees-023",
+"name": "Gentle Coral",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"copper"
+],
+"accent": [
+0.602,
+0.22,
+1.0
+],
+"palette": "Copper",
+"stages": 5
+},
+{
+"id": "trees-024",
+"name": "Jade Grove",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"olive"
+],
+"accent": [
+0.797,
+0.22,
+1.0
+],
+"palette": "Olive",
+"stages": 5
+},
+{
+"id": "trees-025",
+"name": "Silent Orchard",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"lagoon"
+],
+"accent": [
+0.992,
+0.22,
+1.0
+],
+"palette": "Lagoon",
+"stages": 5
+},
+{
+"id": "trees-026",
+"name": "Whispering Mushroom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"twilight"
+],
+"accent": [
+1.0,
+0.22,
+0.813
+],
+"palette": "Twilight",
+"stages": 5
+},
+{
+"id": "trees-027",
+"name": "Misty Bloom",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"plum"
+],
+"accent": [
+1.0,
+0.22,
+0.618
+],
+"palette": "Plum",
+"stages": 5
+},
+{
+"id": "trees-028",
+"name": "Roaring Vine",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"coral"
+],
+"accent": [
+1.0,
+0.22,
+0.423
+],
+"palette": "Coral",
+"stages": 5
+},
+{
+"id": "trees-029",
+"name": "Hollow Bonsai",
+"family": "trees",
+"kind": "world",
+"tags": [
+"tree",
+"plant",
+"slate"
+],
+"accent": [
+1.0,
+0.22,
+0.228
+],
+"palette": "Slate",
+"stages": 5
+}
+]

@@ -1,0 +1,10 @@
+.build/
+build/
+dist/
+.DS_Store
+*.log
+Art/previews/
+Art/catalog/*/
+!Art/catalog/dist/
+Art/catalog/rejected.json
+Art/icon/Comeback.iconset/

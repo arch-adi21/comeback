@@ -1,0 +1,182 @@
+import AppKit
+import EventKit
+import CoreLocation
+import CoreWLAN
+import ApplicationServices
+import UserNotifications
+import ComebackCore
+
+/// Reads what is on screen, your meetings and your Wi-Fi name. Everything stays on this Mac.
+/// Nothing runs until the master switch (SettingsStore.sensingEnabled) is on.
+final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
+    @Published var currentApp = ""
+    @Published var category: FocusCategory = .neutral
+    @Published var meeting: MeetingState = .none
+    @Published var network: String?
+    @Published var accessibilityOK = false
+    @Published var calendarOK = false
+    @Published var locationOK = false
+
+    let settings: SettingsStore
+    let tracker: FocusTracker
+    let rules: RuleStore
+    /// What the app decided about the current moment, and why. Shown to you; titles are never stored.
+    @Published var judgement: Judgement?
+    @Published var suggestion: SuggestedRule?
+    @Published var callStatus = MeetingStatus.none
+    /// The world the current productive time is earning XP for, if any.
+    @Published var creditedWorld: World?
+    /// Supplies the active task and world keywords, so the classifier knows what "on task" means right now.
+    var contextProvider: (() -> (TaskContext?, [World: Set<String>]))?
+    /// Called each sample. Returns the world that was credited, if any.
+    var onActivity: ((Judgement, Double, SessionStep) -> World?)?
+    private let classifier = ActivityClassifier()
+    private let fusion = MeetingFusion()
+    private let events = EKEventStore()
+    private let location = CLLocationManager()
+    private var meetings: [Meeting] = []
+    private var lastSample = Date()
+    private var fast: Timer?
+    private var slow: Timer?
+
+    init(settings: SettingsStore, tracker: FocusTracker, rules: RuleStore) {
+        self.settings = settings
+        self.tracker = tracker
+        self.rules = rules
+        super.init()
+        location.delegate = self
+        fast = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.sample() }
+        slow = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.refreshContext() }
+        fast?.tolerance = 1.0; slow?.tolerance = 10      // let the system batch wake-ups with other work
+        if settings.sensingEnabled { askMissingPermissions() }
+        refreshContext()
+    }
+
+    /// After an update macOS may treat the app as new; ask again for what is still undecided.
+    private func askMissingPermissions() {
+        if EKEventStore.authorizationStatus(for: .event) == .notDetermined {
+            events.requestFullAccessToEvents { [weak self] _, _ in DispatchQueue.main.async { self?.refreshContext() } }
+        }
+        if location.authorizationStatus == .notDetermined { location.requestWhenInUseAuthorization() }
+    }
+
+    /// One button in the UI calls this. It asks for the three permissions it needs.
+    func turnOn() {
+        settings.sensingEnabled = true
+        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        accessibilityOK = AXIsProcessTrustedWithOptions(opts)
+        events.requestFullAccessToEvents { [weak self] granted, _ in
+            DispatchQueue.main.async { self?.calendarOK = granted; self?.refreshContext() }
+        }
+        location.requestWhenInUseAuthorization()
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        refreshContext()
+    }
+
+    /// macOS often applies a new Accessibility grant only to a freshly started copy of the app.
+    func relaunch() {
+        let cfg = NSWorkspace.OpenConfiguration()
+        cfg.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: cfg) { _, _ in
+            DispatchQueue.main.async { NSApp.terminate(nil) }
+        }
+    }
+
+    func turnOff() { settings.sensingEnabled = false; category = .neutral; currentApp = "" }
+
+    func openAccessibilitySettings() {
+        // The prompt option registers Comeback in the Accessibility list, then Settings opens next to it.
+        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        accessibilityOK = AXIsProcessTrustedWithOptions(opts)
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
+    }
+
+    // MARK: sampling (every 5 s)
+    private var tick = 0
+    private func sample() {
+        // Away from the keyboard for 5+ minutes (and not in a call): look only every 30 s instead of every 5 s.
+        tick += 1
+        let idleProbe = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
+        let slowMode = idleProbe >= 300 && !callStatus.inMeeting
+        if slowMode && tick % 6 != 0 { return }
+        let now = Date()
+        let elapsed = min(now.timeIntervalSince(lastSample), slowMode ? 40 : 10)   // a sleep gap never counts as focus
+        lastSample = now
+        guard settings.sensingEnabled, let front = NSWorkspace.shared.frontmostApplication else { return }
+        accessibilityOK = AXIsProcessTrusted()
+        let name = front.localizedName ?? "Unknown"
+        if classifier.isIgnored(app: name) { currentApp = ""; return }   // not counted at all
+        let title = accessibilityOK ? windowTitle(of: front) : nil
+        let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: CGEventType(rawValue: ~0)!)
+
+        // Meetings: your calendar plus real call signals (mic and camera on/off state only).
+        // Mic/camera on-off state is an OPTIONAL extra (Settings). Without it, detection still works from calendar + window titles.
+        let signals = settings.useCallSignals ? CallSignalsReader.read() : CallSignals()
+        let online = MeetingLogic.current(now: now, meetings: meetings)?.isOnline ?? true
+        let status = fusion.update(now: now, calendar: meeting, calendarOnline: online, signals: signals,
+                                   frontApp: name, title: title, userActive: idle < 20)
+        callStatus = status
+
+        let (task, words) = contextProvider?() ?? (nil, [:])
+        let ctx = ActivityContext(activeTask: task, worldKeywords: words, inMeeting: status.inMeeting, userRules: rules.rules)
+        let j = classifier.judge(app: name, title: title, idleSeconds: idle, context: ctx)
+        currentApp = name
+        judgement = j
+        category = j.category
+        // The title is used only here, to judge. Only the app name, level and seconds are stored.
+        suggestion = j.kind == .normal ? ActivityClassifier.suggestedRule(app: name, title: title) : nil
+        let step = tracker.record(app: name, judgement: j, seconds: elapsed)
+        creditedWorld = onActivity?(j, elapsed, step)
+    }
+
+    /// The meeting state the nudges and reminders should obey: your calendar, corrected by what is really happening.
+    var effectiveMeeting: MeetingState {
+        if callStatus.inMeeting {
+            if case .inMeeting = meeting { return meeting }
+            return .inMeeting(until: Date().addingTimeInterval(30 * 60))       // an ad-hoc call: assume a while
+        }
+        if case .inMeeting = meeting { return .none }                          // calendar says meeting, nobody is on a call
+        return meeting
+    }
+
+    private func windowTitle(of app: NSRunningApplication) -> String? {
+        let el = AXUIElementCreateApplication(app.processIdentifier)
+        var w: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(el, kAXFocusedWindowAttribute as CFString, &w) == .success, let win = w else { return nil }
+        var t: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(win as! AXUIElement, kAXTitleAttribute as CFString, &t) == .success else { return nil }
+        return t as? String
+    }
+
+    // MARK: context (every 60 s): meetings, Wi-Fi, permissions
+    func refreshContext() {
+        guard settings.sensingEnabled else { return }
+        accessibilityOK = AXIsProcessTrusted()
+        let ls = location.authorizationStatus
+        locationOK = (ls == .authorizedAlways || ls == .authorized)
+        network = locationOK ? CWWiFiClient.shared().interface()?.ssid() : nil
+
+        let cal = EKEventStore.authorizationStatus(for: .event)
+        calendarOK = (cal == .fullAccess)
+        if calendarOK {
+            let start = Calendar.current.startOfDay(for: Date())
+            let end = Calendar.current.date(byAdding: .day, value: 1, to: start)!
+            // Read: start, end, and a yes/no for "has a Teams/Zoom/Meet link". Titles and attendees are never read or saved.
+            meetings = events.events(matching: events.predicateForEvents(withStart: start, end: end, calendars: nil))
+                .filter { !$0.isAllDay }
+                .map { Meeting(start: $0.startDate, end: $0.endDate, isOnline: Self.looksOnline($0)) }
+        }
+        meeting = MeetingLogic.state(now: Date(), meetings: meetings)
+    }
+
+    /// Does the event carry a call link? Checked in memory only; the text is discarded immediately.
+    private static func looksOnline(_ e: EKEvent) -> Bool {
+        let hay = [e.url?.absoluteString, e.location, e.notes].compactMap { $0 }.joined(separator: " ").lowercased()
+        return ["teams.microsoft.com", "teams.live.com", "microsoft teams meeting", "zoom.us", "meet.google.com", "webex.com",
+                "whereby.com", "gotomeeting", "bluejeans", "chime.aws"].contains { hay.contains($0) }
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { refreshContext() }
+
+    var place: Place { settings.places.place(forNetwork: network) }
+}
