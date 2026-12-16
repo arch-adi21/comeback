@@ -9,10 +9,13 @@ public struct XPRules {
     public static let bossMultiplier = 3
     public static let deepWorkBonus = 10            // one finished 20+ minute block
     public static let deepWorkBonusesPerDay = 3
+    public static let meetingMinutesPerXP = 2         // my choice: sitting in a call is real work but passive, so half the focus rate
+    public static let meetingXPCapPerDay = 45         // about 90 attended minutes pay; more still counts as time
+    public static let attendedThreshold = 5 * 60.0    // seconds before a meeting counts as "attended"
     public static let focusXPCapPerWorldPerDay = 120  // so grinding one world all day stops paying (about 2 hours)
 }
 
-public enum XPReason: String, Codable { case start, finish, focus, comeback, deepWork }
+public enum XPReason: String, Codable { case start, finish, focus, comeback, deepWork, meeting }
 
 public struct XPEvent: Codable, Equatable {
     public var date: Date

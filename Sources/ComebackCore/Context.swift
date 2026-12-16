@@ -30,6 +30,19 @@ public enum MeetingLogic {
                 .sorted { $0.start < $1.start }
     }
 
+    /// The longest stretch with no meeting between `from` and `to` (merged, so double-booked time counts once).
+    /// Fragmentation matters as much as total meeting hours, so this is the number worth protecting.
+    public static func longestFreeStretch(from: Date, to: Date, meetings: [Meeting]) -> TimeInterval {
+        guard to > from else { return 0 }
+        var cursor = from, best: TimeInterval = 0
+        for m in meetings.filter({ $0.end > from && $0.start < to }).sorted(by: { $0.start < $1.start }) {
+            if m.start > cursor { best = max(best, m.start.timeIntervalSince(cursor)) }
+            cursor = max(cursor, m.end)
+        }
+        if to > cursor { best = max(best, to.timeIntervalSince(cursor)) }
+        return best
+    }
+
     /// `warn` = how early "upcoming" kicks in.
     public static func state(now: Date, meetings: [Meeting], warn: TimeInterval = 10 * 60) -> MeetingState {
         let current = meetings.filter { $0.start <= now && now < $0.end }.map(\.end).max()
@@ -117,6 +130,9 @@ public struct MeetingStatus: Equatable {
     public var inMeeting: Bool
     public var source: MeetingSource
     public var note: String
+    /// True only when there is evidence you are really there (joined the call, on a call, or an in-person event you did not work through).
+    /// A booked online meeting you have not joined yet is "held" for nudges but is NOT attended.
+    public var attended: Bool = false
     public static let none = MeetingStatus(inMeeting: false, source: .none, note: "")
 }
 
@@ -188,9 +204,9 @@ public final class MeetingFusion {
 
         if calNow {
             if front { joinedThisEvent = true }
-            if signalEvidence { joinedThisEvent = true; return MeetingStatus(inMeeting: true, source: .calendar, note: "On a call (calendar meeting)") }
+            if signalEvidence { joinedThisEvent = true; return MeetingStatus(inMeeting: true, source: .calendar, note: "On a call (calendar meeting)", attended: true) }
             if calendarOnline {
-                if joinedThisEvent { return MeetingStatus(inMeeting: true, source: .calendar, note: "Calendar meeting you joined") }
+                if joinedThisEvent { return MeetingStatus(inMeeting: true, source: .calendar, note: "Calendar meeting you joined", attended: true) }
                 if now.timeIntervalSince(calendarSince ?? now) < joinGrace {
                     return MeetingStatus(inMeeting: true, source: .calendar, note: "Calendar meeting, waiting for you to join")
                 }
@@ -198,15 +214,15 @@ public final class MeetingFusion {
             }
             // in person: assume you are there, unless you carry on working actively
             if userActive && !front { activeWorkSeconds += dt } else { activeWorkSeconds = max(0, activeWorkSeconds - dt) }
-            if activeWorkSeconds < inPersonActiveLimit { return MeetingStatus(inMeeting: true, source: .calendar, note: "In-person meeting (calendar)") }
+            if activeWorkSeconds < inPersonActiveLimit { return MeetingStatus(inMeeting: true, source: .calendar, note: "In-person meeting (calendar)", attended: true) }
             return MeetingStatus(inMeeting: false, source: .none, note: "In-person meeting, but you are working: counted as normal time")
         }
 
         // not on your calendar: a call window in front, or a call that left the front a moment ago
         if let t = callWindowAt, now.timeIntervalSince(t) < adHocLinger {
-            return MeetingStatus(inMeeting: true, source: .adhoc, note: "On a call (not on your calendar)")
+            return MeetingStatus(inMeeting: true, source: .adhoc, note: "On a call (not on your calendar)", attended: true)
         }
-        if signalEvidence { return MeetingStatus(inMeeting: true, source: .adhoc, note: "On a call (mic or camera live)") }
+        if signalEvidence { return MeetingStatus(inMeeting: true, source: .adhoc, note: "On a call (mic or camera live)", attended: true) }
         return .none
     }
 }

@@ -51,6 +51,8 @@ public struct DayStats: Codable, Equatable {
     public var neutral: Double = 0
     public var idle: Double = 0
     public var meeting: Double = 0
+    /// The part of meeting time with evidence you were there. Counts as work in the pulse (never as deep work).
+    public var meetingAttended: Double = 0
     /// Only app names and seconds are kept. Window titles are never stored.
     public var perApp: [String: Double] = [:]
     /// Time-weighted sum of Level weights over normal (not idle, not meeting) time. pulse = pulseSum / pulseSeconds.
@@ -65,7 +67,7 @@ public struct DayStats: Codable, Equatable {
     public init() {}
 
     enum CodingKeys: String, CodingKey {
-        case focused, offTask, neutral, idle, meeting, perApp, pulseSum, pulseSeconds, deepSeconds, deepBlocks, longestBlock, switches, hourSeconds, hourWeighted
+        case focused, offTask, neutral, idle, meeting, meetingAttended, perApp, pulseSum, pulseSeconds, deepSeconds, deepBlocks, longestBlock, switches, hourSeconds, hourWeighted
     }
     /// Older saved days lack the newer fields; fill them in.
     public init(from d: Decoder) throws {
@@ -75,6 +77,7 @@ public struct DayStats: Codable, Equatable {
         neutral = try c.decodeIfPresent(Double.self, forKey: .neutral) ?? 0
         idle = try c.decodeIfPresent(Double.self, forKey: .idle) ?? 0
         meeting = try c.decodeIfPresent(Double.self, forKey: .meeting) ?? 0
+        meetingAttended = try c.decodeIfPresent(Double.self, forKey: .meetingAttended) ?? 0
         perApp = try c.decodeIfPresent([String: Double].self, forKey: .perApp) ?? [:]
         pulseSum = try c.decodeIfPresent(Double.self, forKey: .pulseSum) ?? 0
         pulseSeconds = try c.decodeIfPresent(Double.self, forKey: .pulseSeconds) ?? 0
@@ -181,7 +184,7 @@ public final class FocusTracker: ObservableObject {
     }
 
     @discardableResult
-    public func record(app: String, judgement j: Judgement, seconds: Double) -> SessionStep {
+    public func record(app: String, judgement j: Judgement, seconds: Double, attended: Bool = false) -> SessionStep {
         guard seconds > 0 else { return SessionStep() }
         let t = now()
         let k = FocusTracker.key(t, calendar)
@@ -200,6 +203,15 @@ public final class FocusTracker: ObservableObject {
             d.hourSeconds[h, default: 0] += seconds
             d.hourWeighted[h, default: 0] += j.level.weight * seconds
             d.perApp[app, default: 0] += seconds
+        }
+        if j.kind == .meeting && attended {
+            // Attended meetings are work (75), so a day of calls is not scored as an empty day. They never add deep time.
+            d.meetingAttended += seconds
+            d.pulseSum += Level.work.weight * seconds
+            d.pulseSeconds += seconds
+            let h = String(calendar.component(.hour, from: t))
+            d.hourSeconds[h, default: 0] += seconds
+            d.hourWeighted[h, default: 0] += Level.work.weight * seconds
         }
         let step = sessions.ingest(app: app, level: j.level, kind: j.kind, seconds: seconds)
         if step.switched { d.switches += 1 }

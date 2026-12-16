@@ -80,7 +80,10 @@ struct InsightsPanel: View {
                     .font(.caption).foregroundStyle(.white.opacity(0.65))
             }
             if sum.meetingMinutes > 0 {
-                Label("\(sum.meetingMinutes) min in meetings (not counted for or against you)", systemImage: "video.fill")
+                Label(sum.attendedMinutes > 0
+                      ? "\(sum.attendedMinutes) min attended in meetings (counts as work, never as deep work)"
+                      : "\(sum.meetingMinutes) min booked, no evidence you joined (counted as normal time)",
+                      systemImage: "video.fill")
                     .font(.caption).foregroundStyle(.blue.opacity(0.9))
             }
             if let avg = trend.average, let t = trend.today {

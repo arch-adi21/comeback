@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+- Attended meetings now count: time with evidence you were there counts as Work in the focus score (never as deep work), and pays XP (1 per 2 minutes, up to 45 a day, into the matching world or your Work world).
+- Meetings you booked but never joined are not counted as attended.
+- Meetings card shows time attended per meeting, total today, meetings attended, and the longest free stretch left in the working day.
+- Insights shows minutes attended in meetings. Double-booked time counts once.
+- Scoring rules and sources are in ACTIVITY_SCORING.md.
+
 ## 0.3.0
 - Meetings card in the menu-bar panel: today's meetings with times, call-link icon and "now / in 12 min".
 - Optional "Meeting in 5 min" notification, once per meeting. Needs only the Calendar permission; can be switched off.

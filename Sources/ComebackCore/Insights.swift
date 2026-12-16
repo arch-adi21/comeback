@@ -108,6 +108,7 @@ public struct FocusSummary: Equatable {
     public var longestBlockMinutes: Int
     public var switchesPerHour: Double?
     public var meetingMinutes: Int
+    public var attendedMinutes: Int
     public var workMinutes: Int              // normal time at work level or better
 }
 
@@ -135,7 +136,7 @@ public extension Insights {
         let score = d.pulse.map { ($0 * 0.5 + depth * 0.3 + continuity * 0.2).rounded() }
         return FocusSummary(pulse: d.pulse.map { $0.rounded() }, depth: depth.rounded(), continuity: continuity.rounded(), score: score,
                             deepMinutes: Int(d.deepSeconds / 60), longestBlockMinutes: Int(d.longestBlock / 60),
-                            switchesPerHour: spm.map { ($0 * 10).rounded() / 10 }, meetingMinutes: Int(d.meeting / 60),
+                            switchesPerHour: spm.map { ($0 * 10).rounded() / 10 }, meetingMinutes: Int(d.meeting / 60), attendedMinutes: Int(d.meetingAttended / 60),
                             workMinutes: Int(d.focused / 60))
     }
 

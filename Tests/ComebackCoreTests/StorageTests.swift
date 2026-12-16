@@ -214,3 +214,52 @@ import Foundation
         #expect(SettingsStore(fileURL: url).meetingTitles == true)
     }
 }
+
+
+@Suite struct MeetingCountingTests {
+    static func freshDir() -> URL {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent("cb-\(UUID())")
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true); return d
+    }
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    @Test func freeStretchMergesOverlaps() {
+        let ms = [Meeting(start: t0.addingTimeInterval(3600), end: t0.addingTimeInterval(7200)),
+                  Meeting(start: t0.addingTimeInterval(3600), end: t0.addingTimeInterval(5400)),   // double-booked: counts once
+                  Meeting(start: t0.addingTimeInterval(7200), end: t0.addingTimeInterval(9000))]
+        #expect(MeetingLogic.longestFreeStretch(from: t0, to: t0.addingTimeInterval(14400), meetings: ms) == 5400)  // 9000..14400
+        #expect(MeetingLogic.longestFreeStretch(from: t0, to: t0.addingTimeInterval(3000), meetings: ms) == 3000)
+    }
+    @Test func waitingToJoinIsNotAttended() {
+        let f = MeetingFusion()
+        let cal = MeetingState.inMeeting(until: t0.addingTimeInterval(1800))
+        let s = f.update(now: t0, calendar: cal, calendarOnline: true, frontApp: "Xcode", title: nil)
+        #expect(s.inMeeting && !s.attended)
+        let j = f.update(now: t0.addingTimeInterval(5), calendar: cal, calendarOnline: true, frontApp: "zoom.us", title: "Zoom Meeting")
+        #expect(j.attended)
+    }
+    @Test func attendedMeetingScoresAsWorkNotDeep() {
+        let tr = FocusTracker(fileURL: MeetingCountingTests.freshDir().appendingPathComponent("focus.json"))
+        let j = Judgement(level: .work, kind: .meeting, reason: "In a meeting")
+        _ = tr.record(app: "zoom.us", judgement: j, seconds: 600, attended: true)
+        _ = tr.record(app: "zoom.us", judgement: j, seconds: 600, attended: false)
+        let d = tr.today
+        #expect(d.meeting == 1200 && d.meetingAttended == 600)
+        #expect(d.pulseSeconds == 600 && d.pulse == 75)
+        #expect(d.deepSeconds == 0)
+    }
+    @Test func meetingXPHasARateAndADailyCap() {
+        let store = GameStore(fileURL: MeetingCountingTests.freshDir().appendingPathComponent("game.json"))
+        for _ in 0..<(300) { store.meetingTime(seconds: 60, world: .work) }       // 300 minutes
+        #expect(store.xp(.work) == XPRules.meetingXPCapPerDay)
+        let s2 = GameStore(fileURL: MeetingCountingTests.freshDir().appendingPathComponent("game.json"))
+        s2.meetingTime(seconds: 119, world: .work); #expect(s2.xp(.work) == 0)
+        s2.meetingTime(seconds: 1, world: .work); #expect(s2.xp(.work) == 1)
+    }
+    @Test func worldChoice() {
+        let ws = [WorldInfo(id: "life", name: "Life", aliases: ["life"], style: .life),
+                  WorldInfo(id: "work", name: "Work", aliases: [], style: .work),
+                  WorldInfo(id: "atlas", name: "Atlas", aliases: ["at"], keywords: ["sprint"], style: .atlas)]
+        #expect(MeetingCredit.world(title: nil, worlds: ws) == .work)
+        #expect(MeetingCredit.world(title: "Atlas sprint review", worlds: ws).id == "atlas")
+    }
+}

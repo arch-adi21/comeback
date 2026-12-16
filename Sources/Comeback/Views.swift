@@ -96,8 +96,12 @@ struct PopoverView: View {
     private var meetingsSummary: String {
         guard hub.calendarOK else { return "needs calendar" }
         let left = hub.meetings.filter { $0.end > Date() }.count
+        let got = Int(hub.meetingLog.totalSecondsToday / 60)
+        if got > 0 { return "\(Self.span(got)) attended" }
         return hub.meetings.isEmpty ? "none today" : "\(left) left today"
     }
+
+    static func span(_ minutes: Int) -> String { minutes >= 60 ? "\(minutes / 60)h \(String(format: "%02d", minutes % 60))m" : "\(minutes)m" }
 
     private var focusSummary: String {
         guard settings.sensingEnabled else { return "off" }
@@ -490,6 +494,7 @@ struct MeetingsCard: View {
                     }
                 }
             }
+            if hub.calendarOK && !hub.meetings.isEmpty { summaryLine }
             Divider()
             VStack(alignment: .leading, spacing: 6) {
                 Toggle("Tell me 5 minutes before a meeting", isOn: $settings.meetingHeadsUp)
@@ -499,6 +504,20 @@ struct MeetingsCard: View {
             }
             .font(.caption).toggleStyle(.checkbox)
         }
+    }
+
+    /// Attended time today and the longest stretch with no meeting left in the working day (9:00 to 18:00).
+    private var summaryLine: some View {
+        let cal = Calendar.current, now = Date()
+        let day = cal.startOfDay(for: now)
+        let from = max(now, cal.date(byAdding: .hour, value: 9, to: day) ?? now)
+        let to = cal.date(byAdding: .hour, value: 18, to: day) ?? now
+        let free = Int(MeetingLogic.longestFreeStretch(from: from, to: to, meetings: hub.meetings) / 60)
+        let got = Int(hub.meetingLog.totalSecondsToday / 60)
+        var parts: [String] = []
+        if got > 0 { parts.append("Attended \(PopoverView.span(got)) in \(hub.meetingLog.attendedCountToday) meeting\(hub.meetingLog.attendedCountToday == 1 ? "" : "s")") }
+        if to > from { parts.append("Longest free stretch left: \(PopoverView.span(free))") }
+        return Text(parts.joined(separator: "  \u{00B7}  ")).font(.caption2).foregroundStyle(.secondary)
     }
 
     private func row(_ m: Meeting) -> some View {
@@ -512,6 +531,9 @@ struct MeetingsCard: View {
                 .font(.caption.monospacedDigit())
             Text(m.title ?? "Meeting").font(.caption).lineLimit(1).foregroundStyle(.secondary)
             Spacer()
+            if hub.meetingLog.seconds(for: m.key) >= 60 {
+                Text("\(PopoverView.span(Int(hub.meetingLog.seconds(for: m.key) / 60))) there").font(.caption2).foregroundStyle(.secondary)
+            }
             if live { Text("now").font(.caption2.weight(.semibold)).foregroundStyle(Color.accentColor) }
             else if !past { Text(m.start, style: .relative).font(.caption2).foregroundStyle(.secondary) }
         }

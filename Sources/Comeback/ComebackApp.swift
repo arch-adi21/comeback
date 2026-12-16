@@ -42,6 +42,10 @@ struct ComebackApp: App {
             return c.world
         }
 
+        hub.onMeetingTime = { seconds, title in
+            game.meetingTime(seconds: seconds, world: MeetingCredit.world(title: title, worlds: worlds.all))
+        }
+
         _store = StateObject(wrappedValue: store)
         _hub = StateObject(wrappedValue: hub)
         _nudges = StateObject(wrappedValue: nudges)

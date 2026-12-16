@@ -24,7 +24,11 @@ Every judgement shows its reason in the Focus card. If it is wrong, press **Teac
 - An **online calendar event** (has a Teams/Zoom/Meet link) counts once the meeting app has been in front during that event, and stays a meeting until the event ends, because you may be muted and working. If you never join, it counts as normal time after 8 minutes.
 - An **in-person event** counts as a meeting, unless you keep working actively through it for 3 minutes.
 - An **unplanned call** is recognised from the call window's title (for example "Meeting with…" in Teams, "Zoom Meeting", "Meet - …") and lingers 3 minutes after the window leaves the front. This is a heuristic; titles differ between app versions.
-- Meeting time is not counted for or against your score. Nudges and reminders stay quiet during it.
+- **Attended meetings count.** Time with evidence you were there (you joined the call, an unplanned call, or an in-person event you did not work through) counts as **Work** level in the Pulse, so a day of calls is not scored as an empty day. A booked online meeting you never joined is not attended and counts as normal time.
+- Meetings never add **deep work** (they end a block, because attention lingers on the interrupted task afterwards: Leroy 2009, Leroy and Glomb 2018). No fixed "recovery time" is applied, since no study I found measures one.
+- Double-booked time counts once (the app counts wall-clock seconds; Microsoft Viva Insights does the same).
+- Nudges and reminders stay quiet during a meeting.
+- The Meetings card shows time attended per meeting, the total today, and the **longest free stretch** left in 9:00-18:00. Fragmentation matters as much as total meeting hours, so that is the number worth protecting (this idea is from Reclaim's research, a vendor, so treat it as directional).
 - **Optional extra (off by default):** use the microphone/camera on-off state. It never reads audio or video and needs no permission. It only keeps a started call alive and makes its end exact. A mic or camera alone never starts a call (dictation tools and virtual cameras would fool it).
 
 ## 3. The Focus score (0 to 100)
@@ -38,6 +42,7 @@ The score appears after about 5 minutes of data. The Insights panel shows all th
 - Only **productive time with evidence** earns focus XP: on your active task, or clearly inside a world's keywords. Neutral and distracting time earns nothing.
 - 1 XP per focused minute, capped at 120 XP per world per day (boss tripling included).
 - A finished 20+ minute deep block gives +10 XP, up to 3 a day.
+- **Attended meetings:** 1 XP per 2 attended minutes, at most 45 XP a day (my choice: passive time pays half the focus rate and stops paying after about 90 minutes). It goes to the world named in the meeting title if you turned titles on and a world's name or keyword matches; otherwise to your Work world. Meeting XP never counts as a "win" for streaks.
 - Starting a task is worth more than finishing it (10 vs 15 is the pattern for beginning), and a comeback after 2+ days away gives +50.
 
 ## 5. Your best hours

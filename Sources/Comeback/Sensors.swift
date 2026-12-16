@@ -20,6 +20,9 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
     let settings: SettingsStore
     let tracker: FocusTracker
     let rules: RuleStore
+    let meetingLog = MeetingLog()
+    /// Called with attended meeting seconds and the meeting title (only when you opted in to titles).
+    var onMeetingTime: ((Double, String?) -> Void)?
     /// What the app decided about the current moment, and why. Shown to you; titles are never stored.
     @Published var judgement: Judgement?
     @Published var suggestion: SuggestedRule?
@@ -133,7 +136,12 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         category = j.category
         // The title is used only here, to judge. Only the app name, level and seconds are stored.
         suggestion = j.kind == .normal ? ActivityClassifier.suggestedRule(app: name, title: title) : nil
-        let step = tracker.record(app: name, judgement: j, seconds: elapsed)
+        let step = tracker.record(app: name, judgement: j, seconds: elapsed, attended: status.attended)
+        if status.attended {
+            let m = MeetingLogic.current(now: now, meetings: meetings)
+            meetingLog.add(key: m?.key ?? "call-\(status.source.rawValue)", seconds: elapsed)
+            onMeetingTime?(elapsed, m?.title)
+        }
         creditedWorld = onActivity?(j, elapsed, step)
     }
 

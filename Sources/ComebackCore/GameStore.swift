@@ -31,6 +31,8 @@ public final class GameStore: ObservableObject {
     private var revision = 0
     private var focusDay = ""; private var focusByWorld: [World: Int] = [:]
     private var deepDay = ""; private var deepCount = 0
+    private var meetingXPToday = 0
+    private var meetingRemainder = 0.0
     private var logLines = 0
     private var streakCache: (key: String, value: StreakInfo)?
     private var xpDayCache: (key: String, value: [DayXP])?
@@ -128,6 +130,18 @@ public final class GameStore: ObservableObject {
         add(world, min(amount, room), .focus)
     }
 
+    /// Attended meeting time. 1 XP per 2 minutes, at most 45 XP a day; the rest still counts as time.
+    public func meetingTime(seconds: Double, world: World) {
+        ensureToday()
+        meetingRemainder += seconds
+        let units = Int(meetingRemainder / Double(XPRules.meetingMinutesPerXP * 60))
+        guard units > 0 else { return }
+        meetingRemainder -= Double(units * XPRules.meetingMinutesPerXP * 60)
+        let room = XPRules.meetingXPCapPerDay - meetingXPToday
+        guard room > 0 else { return }
+        add(world, min(units, room), .meeting)
+    }
+
     /// A finished 20+ minute block of real work. Three a day at most.
     public func deepWork(world: World) {
         ensureToday()
@@ -161,6 +175,7 @@ public final class GameStore: ObservableObject {
         if dayKey(e.date) == dayKey(now()) {
             if e.reason == .focus { focusByWorld[e.world, default: 0] += e.amount }
             if e.reason == .deepWork { deepCount += 1 }
+            if e.reason == .meeting { meetingXPToday += e.amount }
         }
         revision += 1
     }
@@ -169,11 +184,12 @@ public final class GameStore: ObservableObject {
     private func ensureToday() {
         let today = dayKey(now())
         guard today != focusDay || today != deepDay else { return }
-        focusDay = today; deepDay = today; focusByWorld = [:]; deepCount = 0
+        focusDay = today; deepDay = today; focusByWorld = [:]; deepCount = 0; meetingXPToday = 0
         for e in events.reversed() {                           // newest first; stop at the first event from an earlier day
             guard dayKey(e.date) == today else { break }
             if e.reason == .focus { focusByWorld[e.world, default: 0] += e.amount }
             if e.reason == .deepWork { deepCount += 1 }
+            if e.reason == .meeting { meetingXPToday += e.amount }
         }
     }
 
