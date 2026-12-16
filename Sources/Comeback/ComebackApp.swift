@@ -43,6 +43,10 @@ struct ComebackApp: App {
         }
 
         AlarmCenter.shared.settings = hub.settings
+        SmartCenter.shared.store = store; SmartCenter.shared.brain = hub.brain
+        hub.tasksProvider = { store.openTasks }
+        hub.onSmart = { SmartCenter.shared.apply($0) }
+        store.attachSmartRules()
         hub.onMeetingTime = { seconds, title in
             game.meetingTime(seconds: seconds, world: MeetingCredit.world(title: title, worlds: worlds.all))
         }
@@ -57,6 +61,12 @@ struct ComebackApp: App {
         _bar = StateObject(wrappedValue: QuickBar(tasks: store, reminders: reminders, worlds: worlds, hub: hub, nudges: nudges))
         reminderCenter = ReminderCenter(reminders: reminders, tasks: store, hub: hub, nudges: nudges)
 
+        if CommandLine.arguments.contains("--snapshot-panel") {
+            MainActor.assumeIsolated {
+                PanelSnapshot.run(args: CommandLine.arguments, store: store, hub: hub, reminders: reminders, game: game, worlds: worlds,
+                                  bar: QuickBar(tasks: store, reminders: reminders, worlds: worlds, hub: hub, nudges: nudges), nudges: nudges, startup: StartupState())
+            }
+        }
         WorldsWindowController.shared.makeRoot = {
             AnyView(WorldsView().environmentObject(game).environmentObject(store).environmentObject(hub.tracker)
                 .environmentObject(worlds).environmentObject(hub.settings).environmentObject(rules).environmentObject(hub))

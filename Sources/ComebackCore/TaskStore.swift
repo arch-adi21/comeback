@@ -79,7 +79,8 @@ public final class TaskStore: ObservableObject {
     public func add(parsed: ParsedTask) -> TodoTask {
         var t = TodoTask(title: parsed.title, world: parsed.world, createdAt: now(),
                          isBoss: parsed.isBoss, dueAt: parsed.due, dueHasTime: parsed.dueHasTime,
-                         place: parsed.place, recurrence: parsed.recurrence, alarm: parsed.alarm)
+                         place: parsed.place, recurrence: parsed.recurrence, alarm: parsed.alarm,
+                         smart: SmartCatalog.spec(forTitle: parsed.title))
         if parsed.recurrence != nil { t.seriesID = UUID() }
         tasks.append(t)
         if parsed.isBoss { for j in tasks.indices where tasks[j].world == t.world && tasks[j].id != t.id { tasks[j].isBoss = false } }
@@ -90,6 +91,51 @@ public final class TaskStore: ObservableObject {
     public func setAlarm(_ id: UUID, _ level: AlarmLevel) {
         guard let i = tasks.firstIndex(where: { $0.id == id }) else { return }
         tasks[i].alarm = level; save()
+    }
+
+    // MARK: smart counting
+    public func setSmart(_ id: UUID, _ spec: SmartSpec?) {
+        guard let i = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[i].smart = spec; save()
+    }
+
+    /// Progress from the sensors. Like focus time it is saved with the next normal save, not on every sample.
+    public func updateSmartProgress(_ id: UUID, _ spec: SmartSpec) {
+        guard let i = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[i].smart = spec
+    }
+
+    /// +1 on a counting task (glasses of water, pills). Completes the task at its target.
+    public func tapCount(_ id: UUID) {
+        guard let i = tasks.firstIndex(where: { $0.id == id }), var s = tasks[i].smart, s.kind == .count else { return }
+        s.progressCount += 1; s.verification = .selfReported
+        s.evidence = "\(s.progressCount)/\(s.targetCount)"
+        tasks[i].smart = s; save()
+        if s.isMet { complete(id) }
+    }
+
+    /// Gives tasks made before this feature (and any plain task whose title matches) a counting rule. A rule you chose is never replaced.
+    @discardableResult
+    public func attachSmartRules() -> Int {
+        var n = 0
+        for i in tasks.indices where !tasks[i].isDone && tasks[i].smart == nil {
+            if let s = SmartCatalog.spec(forTitle: tasks[i].title) { tasks[i].smart = s; n += 1 }
+        }
+        if n > 0 { save() }
+        return n
+    }
+
+    /// Undo for a task that was counted automatically. Repeating tasks lose the copy that was made for tomorrow.
+    /// XP that was already awarded stays; it is a few points.
+    public func undoAutoCount(_ id: UUID) {
+        guard let i = tasks.firstIndex(where: { $0.id == id }), let done = tasks[i].doneAt else { return }
+        if let series = tasks[i].seriesID {
+            tasks.removeAll { $0.id != id && $0.seriesID == series && !$0.isDone && $0.startedAt == nil && $0.createdAt >= done.addingTimeInterval(-5) }
+        }
+        guard let j = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[j].doneAt = nil
+        if var s = tasks[j].smart { s.verification = .none; tasks[j].smart = s }
+        save()
     }
 
     public func start(_ id: UUID) {
@@ -128,7 +174,7 @@ public final class TaskStore: ObservableObject {
         let minute = t.dueHasTime ? (t.dueAt.map { cal.component(.hour, from: $0) * 60 + cal.component(.minute, from: $0) } ?? 0) : 0
         let next = rec.next(after: anchor, minuteOfDay: minute, calendar: cal)
         tasks.append(TodoTask(title: t.title, world: t.world, tinyStep: t.tinyStep, createdAt: now(),
-                              dueAt: next, dueHasTime: t.dueHasTime, place: t.place, recurrence: rec, seriesID: series, alarm: t.alarm))
+                              dueAt: next, dueHasTime: t.dueHasTime, place: t.place, recurrence: rec, seriesID: series, alarm: t.alarm, smart: t.smart?.fresh()))
     }
 
     /// Open repeating tasks that slipped into the past quietly move to their next slot. No penalty, no backlog.

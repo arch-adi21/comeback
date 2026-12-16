@@ -10,12 +10,34 @@ final class RowState: ObservableObject {
     @Published var editingTitle = false
     @Published var titleText = ""
 }
+enum PanelTab: String, CaseIterable {
+    case meetings, reminders, focus, settings
+    var title: String { ["Meetings", "Reminders", "Focus", "Settings"][Self.allCases.firstIndex(of: self)!] }
+    var symbol: String { ["calendar", "bell", "scope", "gearshape"][Self.allCases.firstIndex(of: self)!] }
+}
 final class PanelState: ObservableObject {
-    @Published var remindersOpen = false
-    @Published var sensingOpen = false
     @Published var helpOpen = false
-    @Published var startupOpen = false
-    @Published var meetingsOpen = true
+    @Published var tab: PanelTab = .meetings
+}
+
+/// A scroll area exactly as tall as its content, up to `maxHeight`. Short lists take no extra room; long ones scroll.
+final class HeightBox: ObservableObject { @Published var h: CGFloat = 0 }
+private struct HeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+struct FittedScroll<Content: View>: View {
+    let maxHeight: CGFloat
+    @ViewBuilder let content: () -> Content
+    @StateObject private var box = HeightBox()
+
+    var body: some View {
+        ScrollView {
+            content().background(GeometryReader { g in Color.clear.preference(key: HeightKey.self, value: g.size.height) })
+        }
+        .onPreferenceChange(HeightKey.self) { box.h = $0 }
+        .frame(height: min(max(box.h, 1), maxHeight))
+    }
 }
 
 struct Collapsible<Content: View>: View {
@@ -52,45 +74,102 @@ struct PopoverView: View {
     @EnvironmentObject var game: GameStore
     @EnvironmentObject var startup: StartupState
     @EnvironmentObject var hub: SensorHub
-    @StateObject private var panel = PanelState()
+    @StateObject private var panel: PanelState
+    @ObservedObject private var smart = SmartCenter.shared
+    init(initialTab: PanelTab = .meetings) {
+        let p = PanelState(); p.tab = initialTab
+        _panel = StateObject(wrappedValue: p)
+    }
+
+    /// Sizes are chosen so nothing can collapse: the task list and the tab area have fixed heights and scroll inside them.
+    private static let tasksMaxHeight: CGFloat = 286        // about three tasks, then it scrolls
+    private static let tabAreaHeight: CGFloat = 236
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             header
             if panel.helpOpen { help }
             QuickBarView()
+            SmartCard()
             if store.openTasks.isEmpty {
                 emptyState
             } else {
-                ScrollView {
+                FittedScroll(maxHeight: smart.pending.isEmpty ? Self.tasksMaxHeight : 190) {
                     VStack(spacing: 8) {
                         ForEach(store.openTasks) { task in TaskRow(task: task) }
                     }
                 }
-                .frame(minHeight: CGFloat(min(store.openTasks.count, 3)) * 92, maxHeight: 320)
             }
-            Collapsible(title: "Meetings", summary: meetingsSummary, open: $panel.meetingsOpen) { MeetingsCard() }
-            Collapsible(title: "Reminders", summary: reminders.active.isEmpty ? "none on" : "\(reminders.active.count) on",
-                        open: $panel.remindersOpen) { RemindersCard() }
-            Collapsible(title: "Focus", summary: focusSummary, open: $panel.sensingOpen) { SensingCard() }
-            Collapsible(title: "Startup", summary: startup.loginOn ? "starts at login" : "manual", open: $panel.startupOpen) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Toggle("Start Comeback at login", isOn: Binding(get: { startup.loginOn }, set: { startup.setLogin($0) }))
-                    Toggle("Open the Worlds window at launch", isOn: $settings.openWorldsAtLaunch)
-                }
-                .font(.caption).toggleStyle(.checkbox)
+            tabBar
+            ScrollView {
+                tabContent.frame(maxWidth: .infinity, alignment: .leading).padding(2)
             }
-            Divider()
+            .frame(height: Self.tabAreaHeight)
+            .padding(10)
+            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 12))
             HStack {
                 Text("Missing a day costs nothing here.")
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button("Quit") { NSApplication.shared.terminate(nil) }
-                    .buttonStyle(.plain).font(.caption).foregroundStyle(.secondary)
+                    .buttonStyle(.plain).font(.callout).foregroundStyle(.secondary)
             }
         }
-        .padding(14)
-        .frame(width: 440)
+        .padding(16)
+        .frame(width: 500)
+    }
+
+    // MARK: tabs
+    private var tabBar: some View {
+        HStack(spacing: 6) {
+            ForEach(PanelTab.allCases, id: \.self) { t in
+                Button { panel.tab = t } label: {
+                    VStack(spacing: 2) {
+                        Image(systemName: t.symbol).font(.system(size: 16, weight: .semibold))
+                        Text(t.title).font(.caption.weight(.semibold))
+                        Text(badge(t)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    .background(panel.tab == t ? Color.accentColor.opacity(0.28) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(panel.tab == t ? Color.accentColor.opacity(0.7) : Color.primary.opacity(0.10), lineWidth: 1))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func badge(_ t: PanelTab) -> String {
+        switch t {
+        case .meetings: return meetingsSummary
+        case .reminders: return reminders.active.isEmpty ? "none on" : "\(reminders.active.count) on"
+        case .focus: return focusSummary
+        case .settings: return startup.loginOn ? "starts at login" : "manual"
+        }
+    }
+
+    @ViewBuilder private var tabContent: some View {
+        switch panel.tab {
+        case .meetings: MeetingsCard()
+        case .reminders: RemindersCard()
+        case .focus: SensingCard()
+        case .settings:
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Startup").font(.callout.weight(.semibold))
+                Toggle("Start Comeback at login", isOn: Binding(get: { startup.loginOn }, set: { startup.setLogin($0) }))
+                Toggle("Open the Worlds window at launch", isOn: $settings.openWorldsAtLaunch)
+                Divider()
+                Toggle("Count sleep, study and similar tasks from how I use this Mac", isOn: $settings.smartTasks)
+                Text("Reads only how long the keyboard and mouse have been idle, plus app names when Focus is on. Nothing leaves this Mac.")
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Divider()
+                Text("Alarms, permissions, backup and more").font(.callout.weight(.semibold))
+                Text("Pick alarm noises and their limits, review permissions or take the tour again in Worlds, Settings (the gear).")
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Button("Open Worlds") { WorldsWindowController.shared.show() }.controlSize(.small)
+            }
+            .font(.callout).toggleStyle(.checkbox)
+        }
     }
 
     private var meetingsSummary: String {
@@ -111,16 +190,16 @@ struct PopoverView: View {
 
     private var header: some View {
         HStack {
-            Text("Comeback").font(.title3.bold())
+            Text("Comeback").font(.title2.bold())
             Button { panel.helpOpen.toggle() } label: { Image(systemName: "questionmark.circle") }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help("Quick bar cheat sheet")
             Spacer()
             Button { WorldsWindowController.shared.show() } label: {
-                Label("Worlds", systemImage: "diamond.fill").font(.caption.weight(.semibold))
+                Label("Worlds", systemImage: "diamond.fill").font(.callout.weight(.semibold))
             }
-            .controlSize(.small)
+            .controlSize(.regular)
             Label("\(store.winsToday()) wins", systemImage: "sparkles")
-                .font(.caption.weight(.semibold))
+                .font(.callout.weight(.semibold))
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(.thinMaterial, in: Capsule())
         }
@@ -208,24 +287,20 @@ struct RemindersCard: View {
     @EnvironmentObject var nudges: NudgeCenter
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ScrollView {
-                VStack(spacing: 6) {
-                    ForEach(reminders.items) { item in row(item) }
-                }
-            }
-            .frame(maxHeight: 190)
-            Text("Try: /water every 90m   /remind call mum @5pm   /remind stand-up @10am /every weekday")
-                .font(.caption2).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(reminders.items) { item in row(item) }
+            Divider()
+            Text("Try: /water every 90m   /remind call mum @5pm   /remind stand-up @10am /every weekday   or add ! for a loud alarm")
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func row(_ item: ReminderItem) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: item.symbol).frame(width: 18).foregroundStyle(item.enabled ? Color.accentColor : Color.secondary)
+            Image(systemName: item.symbol).font(.body).frame(width: 22).foregroundStyle(item.enabled ? Color.accentColor : Color.secondary)
             VStack(alignment: .leading, spacing: 1) {
-                Text(item.title).font(.caption).lineLimit(1)
-                Text(detail(item)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                Text(item.title).font(.callout).lineLimit(2)
+                Text(detail(item)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             Button { reminders.setAlarm(item.id, item.level.next) } label: {
@@ -237,7 +312,7 @@ struct RemindersCard: View {
                 reminders.setEnabled(item.id, on)
                 if on { nudges.askNotificationsIfNeeded() }
             }))
-            .labelsHidden().toggleStyle(.switch).controlSize(.mini)
+            .labelsHidden().toggleStyle(.switch).controlSize(.small)
             if item.presetKey == nil {
                 Button { reminders.remove(item.id) } label: { Image(systemName: "trash") }
                     .buttonStyle(.plain).foregroundStyle(.secondary)
@@ -254,6 +329,7 @@ struct RemindersCard: View {
 
 struct TaskRow: View {
     @EnvironmentObject var store: TaskStore
+    @EnvironmentObject var hub: SensorHub
     @EnvironmentObject var worlds: WorldStore
     let task: TodoTask
     @StateObject private var ui = RowState()
@@ -293,7 +369,7 @@ struct TaskRow: View {
                 if task.recurrence != nil {
                     Button("Skip") { store.skip(task.id) }.controlSize(.small).help("Skip this one. It costs nothing.")
                 }
-                if task.startedAt == nil {
+                if task.startedAt == nil, task.smart?.kind != .sleep, task.smart?.kind != .nap {
                     Button("Start 2 min") { store.start(task.id) }
                         .controlSize(.small)
                 } else {
@@ -316,24 +392,58 @@ struct TaskRow: View {
                     Button { store.setAlarm(task.id, l) } label: { Label(l.title, systemImage: task.alarm == l ? "checkmark" : l.symbol) }
                 }
             }
+            Menu("How to count this") {
+                ForEach(SmartKind.allCases, id: \.self) { k in
+                    Button { store.setSmart(task.id, SmartCatalog.spec(forTitle: task.title, kind: k)) } label: {
+                        Label(k.title, systemImage: task.smart?.kind == k ? "checkmark" : k.symbol)
+                    }
+                }
+            }
             Button(task.isBoss ? "Remove boss mark" : "Make boss") { store.toggleBoss(task.id) }
             if task.recurrence != nil { Button("Skip this one") { store.skip(task.id) } }
             Button("Delete", role: .destructive) { store.delete(task.id) }
         }
     }
 
-    private var hasMeta: Bool { task.dueAt != nil || task.recurrence != nil || task.place != nil || task.alarm != .off }
+    private var hasMeta: Bool { task.dueAt != nil || task.recurrence != nil || task.place != nil || task.alarm != .off || task.smart != nil }
 
     private var meta: some View {
         HStack(spacing: 6) {
             if let d = task.dueAt { chip("calendar", dueText(d)) }
             if let r = task.recurrence { chip("repeat", r.summary) }
             if let p = task.place { chip(p == .office ? "building.2" : "house", p.rawValue) }
+            if let s = task.smart, s.kind != .honor { smartChip(s) }
             if task.alarm != .off {
                 Label(task.alarm == .loud ? "loud" : "relentless", systemImage: task.alarm.symbol).font(.caption2.weight(.semibold))
                     .foregroundStyle(task.alarm == .loud ? Color.orange : Color.red)
                     .padding(.horizontal, 6).padding(.vertical, 2).background(.thinMaterial, in: Capsule())
             }
+        }
+    }
+
+    /// How this task is being counted, and how far it has got.
+    @ViewBuilder private func smartChip(_ s: SmartSpec) -> some View {
+        let e = SmartCatalog.entry(s.entryID)
+        HStack(spacing: 4) {
+            Image(systemName: s.kind.symbol)
+            Text(smartText(s, name: e?.name))
+            if s.kind == .count {
+                Button { store.tapCount(task.id) } label: { Image(systemName: "plus.circle.fill") }.buttonStyle(.plain).help("Add one")
+            }
+        }
+        .font(.caption2).padding(.horizontal, 6).padding(.vertical, 2)
+        .background(.thinMaterial, in: Capsule())
+        .help(s.kind.how + (s.verification == .auto ? ". Counted automatically." : ""))
+    }
+
+    private func smartText(_ s: SmartSpec, name: String?) -> String {
+        switch s.kind {
+        case .focus: return hub.settings.sensingEnabled ? "\(s.minutes)/\(s.targetMinutes) min" : "turn on Focus to count"
+        case .count: return "\(s.progressCount)/\(s.targetCount)"
+        case .sleep: return s.evidence ?? "counted from your Mac"
+        case .nap: return "counted from your Mac"
+        case .away: return "asks after \(s.targetMinutes)+ min away"
+        case .honor: return "my word"
         }
     }
 
@@ -505,30 +615,28 @@ struct MeetingsCard: View {
     @EnvironmentObject var settings: SettingsStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             if !hub.calendarOK {
-                Text("Comeback can't see your calendar yet.").font(.caption).foregroundStyle(.secondary)
-                Button("Allow calendar access") { hub.requestCalendar() }.controlSize(.small)
+                Text("Comeback can't see your calendar yet.").font(.callout).foregroundStyle(.secondary)
+                Button("Allow calendar access") { hub.requestCalendar() }
             } else if hub.meetings.isEmpty {
-                Text("No meetings today.").font(.caption).foregroundStyle(.secondary)
+                Text("No meetings today.").font(.callout).foregroundStyle(.secondary)
             } else {
-                let shown = Array(hub.meetings.filter { $0.end > Date().addingTimeInterval(-1800) }.prefix(6))
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(shown, id: \.key) { m in row(m) }
-                    if hub.meetings.count > shown.count {
-                        Text("+ \(hub.meetings.count - shown.count) earlier or later").font(.caption2).foregroundStyle(.secondary)
+                summaryLine
+                TimelineView(.periodic(from: .now, by: 30)) { ctx in
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(hub.meetings, id: \.key) { m in row(m, now: ctx.date) }
                     }
                 }
             }
-            if hub.calendarOK && !hub.meetings.isEmpty { summaryLine }
             Divider()
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 Toggle("Tell me 5 minutes before a meeting", isOn: $settings.meetingHeadsUp)
                 Toggle("Show meeting titles (otherwise just times)", isOn: Binding(
                     get: { settings.meetingTitles },
                     set: { settings.meetingTitles = $0; hub.refreshContext() }))
             }
-            .font(.caption).toggleStyle(.checkbox)
+            .font(.callout).toggleStyle(.checkbox)
         }
     }
 
@@ -540,29 +648,38 @@ struct MeetingsCard: View {
         let to = cal.date(byAdding: .hour, value: 18, to: day) ?? now
         let free = Int(MeetingLogic.longestFreeStretch(from: from, to: to, meetings: hub.meetings) / 60)
         let got = Int(hub.meetingLog.totalSecondsToday / 60)
-        var parts: [String] = []
-        if got > 0 { parts.append("Attended \(PopoverView.span(got)) in \(hub.meetingLog.attendedCountToday) meeting\(hub.meetingLog.attendedCountToday == 1 ? "" : "s")") }
-        if to > from { parts.append("Longest free stretch left: \(PopoverView.span(free))") }
-        return Text(parts.joined(separator: "  \u{00B7}  ")).font(.caption2).foregroundStyle(.secondary)
+        let n = hub.meetingLog.attendedCountToday
+        return VStack(alignment: .leading, spacing: 2) {
+            if got > 0 { Label("Attended \(PopoverView.span(got)) in \(n) meeting\(n == 1 ? "" : "s")", systemImage: "checkmark.circle").font(.callout.weight(.semibold)) }
+            if to > from { Label("Longest free stretch left: \(PopoverView.span(free))", systemImage: "hourglass").font(.caption).foregroundStyle(.secondary) }
+        }
     }
 
-    private func row(_ m: Meeting) -> some View {
-        let now = Date()
+    private func row(_ m: Meeting, now: Date) -> some View {
         let live = m.start <= now && now < m.end
         let past = m.end <= now
-        return HStack(spacing: 8) {
-            Image(systemName: m.isOnline ? "video.fill" : "person.2.fill").font(.caption2)
-                .foregroundStyle(live ? Color.accentColor : Color.secondary).frame(width: 14)
-            Text("\(m.start.formatted(date: .omitted, time: .shortened)) – \(m.end.formatted(date: .omitted, time: .shortened))")
-                .font(.caption.monospacedDigit())
-            Text(m.title ?? "Meeting").font(.caption).lineLimit(1).foregroundStyle(.secondary)
-            Spacer()
-            if hub.meetingLog.seconds(for: m.key) >= 60 {
-                Text("\(PopoverView.span(Int(hub.meetingLog.seconds(for: m.key) / 60))) there").font(.caption2).foregroundStyle(.secondary)
+        let there = Int(hub.meetingLog.seconds(for: m.key) / 60)
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: m.isOnline ? "video.fill" : "person.2.fill").font(.callout)
+                .foregroundStyle(live ? Color.accentColor : Color.secondary).frame(width: 22)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(m.title ?? "Meeting").font(.callout.weight(live ? .semibold : .regular)).lineLimit(2)
+                Text("\(m.start.formatted(date: .omitted, time: .shortened)) \u{2013} \(m.end.formatted(date: .omitted, time: .shortened))")
+                    .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
             }
-            if live { Text("now").font(.caption2.weight(.semibold)).foregroundStyle(Color.accentColor) }
-            else if !past { Text(m.start, style: .relative).font(.caption2).foregroundStyle(.secondary) }
+            Spacer(minLength: 6)
+            VStack(alignment: .trailing, spacing: 1) {
+                if live { Text("now").font(.callout.weight(.bold)).foregroundStyle(Color.accentColor) }
+                else if !past { Text(Self.until(m.start, now: now)).font(.callout).foregroundStyle(.secondary) }
+                else { Text("done").font(.caption).foregroundStyle(.secondary) }
+                if there >= 1 { Text("\(PopoverView.span(there)) there").font(.caption).foregroundStyle(.secondary) }
+            }
         }
-        .opacity(past ? 0.45 : 1)
+        .opacity(past ? 0.5 : 1)
+    }
+
+    static func until(_ d: Date, now: Date) -> String {
+        let m = max(1, Int(d.timeIntervalSince(now) / 60))
+        return "in " + PopoverView.span(m)
     }
 }

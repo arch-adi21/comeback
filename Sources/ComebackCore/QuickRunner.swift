@@ -1,7 +1,7 @@
 import Foundation
 
 public enum SideEffect: Equatable {
-    case pauseNudges(minutes: Int), resumeNudges, snoozeNudges(minutes: Int), sensing(Bool), openWorlds
+    case pauseNudges(minutes: Int), resumeNudges, snoozeNudges(minutes: Int), sensing(Bool), openWorlds, goingToSleep
 }
 
 public struct QuickFeedback: Equatable {
@@ -52,6 +52,7 @@ public enum QuickRunner {
             case .resumeNudges: return ok("Nudges are back on", .resumeNudges)
             case .sensing(let on): return ok("Focus sensing \(on ? "on" : "off")", .sensing(on))
             case .openWorlds: return ok("Opening Worlds", .openWorlds)
+            case .goingToSleep: return ok("Good night. Sleep counts from now; I will check in when you are back.", .goingToSleep)
             case .addWorld(let name):
                 guard let ws = worlds else { return bad("Worlds can not be created from here.") }
                 do {

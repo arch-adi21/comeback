@@ -26,6 +26,7 @@ public enum QuickAction: Equatable {
     case sensing(Bool)
     case openWorlds
     case addWorld(name: String)
+    case goingToSleep
 }
 
 public enum ParsedInput: Equatable {
@@ -60,6 +61,7 @@ public enum QuickParser {
             case "pause": return .action(.pauseNudges(minutes: minutes(rest.first) ?? 60))
             case "resume": return .action(.resumeNudges)
             case "worlds": return .action(.openWorlds)
+            case "sleep" where rest.isEmpty: return .action(.goingToSleep)
             case "world":
                 let name = rest.drop { ["add", "new"].contains($0.lowercased()) }.joined(separator: " ")
                 return name.isEmpty ? .invalid("Name it: /world Fitness") : .action(.addWorld(name: name))
@@ -288,6 +290,7 @@ public extension ParsedInput {
             case .resumeNudges: return "Resume nudges"
             case .sensing(let on): return "Turn focus sensing \(on ? "on" : "off")"
             case .openWorlds: return "Open the Worlds window"
+            case .goingToSleep: return "Going to bed: Comeback will count your sleep from now"
             case .addWorld(let n): return "Create the world \u{201C}\(n)\u{201D}"
             }
         case .invalid(let m): return m
@@ -308,7 +311,7 @@ public enum QuickSuggest {
         ("/remind", "one-off or repeating ping: /remind call mum @5pm"), ("/every", "repeat: day, weekday, mon,wed, 2 days, month"),
         ("/boss", "mark as your big scary task"), ("/start", "start your newest open task"),
         ("/done", "finish your current task"), ("/snooze", "quiet nudges for 15 min"),
-        ("/pause", "pause nudges, e.g. /pause 2h"), ("/resume", "turn nudges back on"), ("/sensing", "on or off"), ("/worlds", "open the Worlds window"), ("/world", "create a world: /world Fitness"),
+        ("/pause", "pause nudges, e.g. /pause 2h"), ("/resume", "turn nudges back on"), ("/sensing", "on or off"), ("/worlds", "open the Worlds window"), ("/sleep", "going to bed now: counts your sleep from this moment"), ("/world", "create a world: /world Fitness"),
     ]
     static let whens: [(String, String)] = [
         ("@today", "today"), ("@tomorrow", "tomorrow"), ("@mon", "next Monday"), ("@tue", "next Tuesday"),

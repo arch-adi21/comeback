@@ -39,6 +39,13 @@ Real app (release build, fresh data, this Mac): Worlds window closed 0.1 to 0.6%
 SwiftUI and RealityKit system frameworks); window open and pointer away 0.1 to 0.4% CPU. First 30 seconds after launch are busier
 while the window is built.
 
+## Meetings, alarms and smart counting (0.3 to 0.6)
+All three are pure logic in `ComebackCore` (testable without a screen) with thin glue in the app target.
+- **Meetings:** `SensorHub` reads today's events once a minute (start, end, call-link yes/no; titles only if opted in). `MeetingLogic.headsUp` picks meetings to announce; `MeetingFusion` decides "attended"; `MeetingLog` keeps seconds per meeting for 30 days; attended time scores as Work in the pulse and pays capped XP.
+- **Alarms:** `AlarmLevel` (`!`, `!!`) lives on tasks and reminders. `ReminderEngine` fires them with per-level blocking rules; `AlarmCenter` (app) loops a synthesized buffer (`AlarmSounds`, generated in code), ramps volume, holds a full-screen window, raises and restores the system volume, and keeps the Mac awake while it rings. `AlarmSession` holds the volume ramp, limits and stop-word.
+- **Smart counting:** `SmartCatalog` maps ~90 task types (630 phrases) to six `SmartKind` rules. `PresenceLog` stores only the last-input time and quiet stretches (10+ minutes); `SleepAssessor` classifies a stretch as sleep, nap or away; `SmartBrain.tick` turns each 5-second sample into spec updates, completions and questions; `SmartCenter` applies them. See SMART_TASKS.md.
+- **Panel:** fixed-height tab area and a content-fitted task list (`FittedScroll`) so lists cannot collapse. `Comeback --snapshot-panel out.png [tab] [tasks]` renders the panel with sample data for layout checks (run it from the built `.app`).
+
 ## Guards
 `Tests/ComebackCoreTests/PerfBench.swift` fails if opening history, awarding XP, reading totals, the streak, charts, task queries,
 look lookup or search grow back past generous limits. `StorageTests.swift` proves migration, crash safety, compaction and that

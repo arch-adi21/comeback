@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- Smart counting: about 90 common task types (600+ phrases) each get their own rule. Sleep is counted from a night-time stretch with no use of the Mac, whether the laptop was open, closed or off; study, reading, writing and coding from minutes in the right apps; walks, gym and chores from time away plus one tap; water and push-ups from +1 taps.
+- `/sleep` marks bedtime for a more exact start. A clear night is counted automatically with an undo; a shorter one asks first.
+- Panel redesign: tabs for Meetings, Reminders, Focus and Settings; wider, larger text, fixed-height areas.
+- SMART_TASKS.md explains each rule, the research behind it and its limits.
+
 ## 0.5.0
 - Loud (`!`) and relentless (`!!`) alarms for the things you must not miss, such as waking up. Add the marker to a task or reminder, use the bell button next to the quick bar, or right-click a task.
 - Alarms loop a noise and take over the screen until you stop them. Relentless ones climb in volume, ring through meetings, return to the front, and ask you to type a word to stop.

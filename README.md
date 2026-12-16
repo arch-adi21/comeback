@@ -6,17 +6,26 @@ and a friendly hero levels up with you. Nothing ever shrinks.
 
 Free and open source (code: MIT, all art: CC0). No account, no network, no tracking.
 
+**At a glance**
+- One-line quick add with `#world`, `@when`, `/action` and `!` alarms.
+- Worlds window with a 3D hero and monuments, 337 looks, levels and ranks.
+- Meetings in the menu-bar panel: list, 5-minute heads-up, and attended time that counts toward your focus score and XP.
+- Loud and relentless alarms for what you must not miss, with a choice of noises.
+- Smart counting: sleep, study and about 90 common tasks each get their own rule ([how it works](SMART_TASKS.md)).
+- Optional focus tracking that stays on your Mac ([how it scores](ACTIVITY_SCORING.md)).
+
 ## Download
-**Latest: [Comeback 0.5.0](https://github.com/arch-adi21/comeback/releases/latest)**
+**Latest: [Comeback 0.6.0](https://github.com/arch-adi21/comeback/releases/latest)**
 
 | Version | Files | Notes |
 |---|---|---|
-| [0.5.0](https://github.com/arch-adi21/comeback/releases/tag/v0.5.0) | `Comeback-0.5.0.dmg`, `Comeback-0.5.0.zip`, `SHA256SUMS-0.5.0.txt` | Current. macOS 15 or newer. |
+| [0.6.0](https://github.com/arch-adi21/comeback/releases/tag/v0.6.0) | `Comeback-0.6.0.dmg`, `Comeback-0.6.0.zip`, `SHA256SUMS-0.6.0.txt` | Current. macOS 15 or newer. |
+| [0.5.0](https://github.com/arch-adi21/comeback/releases/tag/v0.5.0) | `Comeback-0.5.0.dmg`, `Comeback-0.5.0.zip`, `SHA256SUMS-0.5.0.txt` | Previous. |
 | [0.4.0](https://github.com/arch-adi21/comeback/releases/tag/v0.4.0) | `Comeback-0.4.0.dmg`, `Comeback-0.4.0.zip`, `SHA256SUMS-0.4.0.txt` | Previous. macOS 15 or newer. |
 | [0.3.0](https://github.com/arch-adi21/comeback/releases/tag/v0.3.0) | `Comeback-0.3.0.dmg`, `Comeback-0.3.0.zip`, `SHA256SUMS-0.3.0.txt` | Previous. macOS 15 or newer. |
 | [0.2.0](https://github.com/arch-adi21/comeback/releases/tag/v0.2.0) | `Comeback-0.2.0.dmg`, `Comeback-0.2.0.zip`, `SHA256SUMS-0.2.0.txt` | Previous. |
 
-All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.5.0.txt`. See `CHANGELOG.md` for what changed.
+All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.6.0.txt`. See `CHANGELOG.md` for what changed.
 
 ## Install
 1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into **Applications**.
@@ -75,6 +84,10 @@ Comeback reads meetings from the **Calendar app that comes with your Mac**, thro
 - A meeting you have declined still appears for now, because Comeback does not check your reply status yet.
 - Subscribed (link) calendars update only as often as their refresh setting, so a brand-new meeting can show up late.
 - If a meeting is missing in Comeback, first check that it appears in the Calendar app. If it is not there, the problem is the account sync, not Comeback.
+
+## Smarter counting: sleep, study and about 90 other common tasks
+
+Comeback does not just wait for you to tap done. Common tasks get their own rule: **sleep** is counted from the night stretch you did not use the Mac (laptop open, closed or off), **study, reading, writing and coding** from minutes in the right apps, **walks, gym and chores** from time away plus one tap to confirm, **water and push-ups** from +1 taps, and things only you can know (call mum, pay rent) stay your word. Type `/sleep` when you go to bed for a more exact start. Right-click any task, **How to count this**, to pick a rule. Everything is computed on your Mac from idle time and app names, and can be switched off in the panel's Settings tab. How each rule works, the research behind it and its limits are in [SMART_TASKS.md](SMART_TASKS.md).
 
 ## Loud alarms for what you must not miss
 

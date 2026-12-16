@@ -25,6 +25,8 @@ public struct TodoTask: Identifiable, Codable, Equatable {
     public var seriesID: UUID?
     /// Loud (!) or relentless (!!) alarm at the due time. Off by default.
     public var alarm: AlarmLevel
+    /// How this task is counted (sleep from Mac activity, study from app use, and so on). Nil for a plain task.
+    public var smart: SmartSpec?
 
     public static let defaultTinyStep = "Open it and work on it for 2 minutes"
 
@@ -33,12 +35,12 @@ public struct TodoTask: Identifiable, Codable, Equatable {
                 createdAt: Date = Date(), startedAt: Date? = nil, doneAt: Date? = nil,
                 isBoss: Bool = false, focusSeconds: Double = 0,
                 dueAt: Date? = nil, dueHasTime: Bool = false, place: PlaceHint? = nil,
-                recurrence: Recurrence? = nil, seriesID: UUID? = nil, alarm: AlarmLevel = .off) {
+                recurrence: Recurrence? = nil, seriesID: UUID? = nil, alarm: AlarmLevel = .off, smart: SmartSpec? = nil) {
         self.id = id; self.title = title; self.world = world; self.tinyStep = tinyStep
         self.createdAt = createdAt; self.startedAt = startedAt; self.doneAt = doneAt
         self.isBoss = isBoss; self.focusSeconds = focusSeconds
         self.dueAt = dueAt; self.dueHasTime = dueHasTime; self.place = place
-        self.recurrence = recurrence; self.seriesID = seriesID; self.alarm = alarm
+        self.recurrence = recurrence; self.seriesID = seriesID; self.alarm = alarm; self.smart = smart
     }
 
     // Older saved files do not have the newer keys; fill them in instead of failing.
@@ -59,6 +61,7 @@ public struct TodoTask: Identifiable, Codable, Equatable {
         recurrence = try c.decodeIfPresent(Recurrence.self, forKey: .recurrence)
         seriesID = try c.decodeIfPresent(UUID.self, forKey: .seriesID)
         alarm = try c.decodeIfPresent(AlarmLevel.self, forKey: .alarm) ?? .off
+        smart = try c.decodeIfPresent(SmartSpec.self, forKey: .smart)
     }
 
     public var isDone: Bool { doneAt != nil }

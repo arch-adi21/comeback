@@ -90,6 +90,8 @@ public final class SettingsStore: ObservableObject {
     @Published public var meetingTitles = false { didSet { save() } }
     /// Sound and limits for loud (!) and relentless (!!) alarms.
     @Published public var alarm = AlarmPrefs() { didSet { save() } }
+    /// Count sleep, study and similar tasks from how the Mac is used (input idle time, and app names when focus sensing is on).
+    @Published public var smartTasks = true { didSet { save() } }
     /// Optional: use microphone/camera ON-OFF state to sharpen call detection. Off by default. No audio or video is ever read.
     @Published public var useCallSignals = false { didSet { save() } }
     /// What the hero is called. Yours to change.
@@ -102,17 +104,17 @@ public final class SettingsStore: ObservableObject {
     @Published public var setupDone = false { didSet { save() } }
     private let fileURL: URL
 
-    private struct Disk: Codable { var sensingEnabled: Bool; var places: PlaceModel; var soundsEnabled: Bool?; var openWorldsAtLaunch: Bool?; var useCallSignals: Bool?; var heroName: String?; var welcomed: Bool?; var heroLook: String?; var setupDone: Bool?; var meetingHeadsUp: Bool?; var meetingTitles: Bool?; var alarm: AlarmPrefs? }
+    private struct Disk: Codable { var sensingEnabled: Bool; var places: PlaceModel; var soundsEnabled: Bool?; var openWorldsAtLaunch: Bool?; var useCallSignals: Bool?; var heroName: String?; var welcomed: Bool?; var heroLook: String?; var setupDone: Bool?; var meetingHeadsUp: Bool?; var meetingTitles: Bool?; var alarm: AlarmPrefs?; var smartTasks: Bool? }
 
     public init(fileURL: URL = TaskStore.defaultURL().deletingLastPathComponent().appendingPathComponent("settings.json")) {
         self.fileURL = fileURL
         if let data = try? Data(contentsOf: fileURL), let d = try? JSONDecoder().decode(Disk.self, from: data) {
-            sensingEnabled = d.sensingEnabled; places = d.places; soundsEnabled = d.soundsEnabled ?? true; openWorldsAtLaunch = d.openWorldsAtLaunch ?? true; useCallSignals = d.useCallSignals ?? false; heroName = d.heroName ?? "The Wanderer"; welcomed = d.welcomed ?? true; setupDone = d.setupDone ?? true; heroLook = d.heroLook ?? "legacy/hero"; meetingHeadsUp = d.meetingHeadsUp ?? true; meetingTitles = d.meetingTitles ?? false; alarm = d.alarm ?? AlarmPrefs()
+            sensingEnabled = d.sensingEnabled; places = d.places; soundsEnabled = d.soundsEnabled ?? true; openWorldsAtLaunch = d.openWorldsAtLaunch ?? true; useCallSignals = d.useCallSignals ?? false; heroName = d.heroName ?? "The Wanderer"; welcomed = d.welcomed ?? true; setupDone = d.setupDone ?? true; heroLook = d.heroLook ?? "legacy/hero"; meetingHeadsUp = d.meetingHeadsUp ?? true; meetingTitles = d.meetingTitles ?? false; alarm = d.alarm ?? AlarmPrefs(); smartTasks = d.smartTasks ?? true
         }
     }
 
     private func save() {
-        guard let data = try? JSONEncoder().encode(Disk(sensingEnabled: sensingEnabled, places: places, soundsEnabled: soundsEnabled, openWorldsAtLaunch: openWorldsAtLaunch, useCallSignals: useCallSignals, heroName: heroName, welcomed: welcomed, heroLook: heroLook, setupDone: setupDone, meetingHeadsUp: meetingHeadsUp, meetingTitles: meetingTitles, alarm: alarm)) else { return }
+        guard let data = try? JSONEncoder().encode(Disk(sensingEnabled: sensingEnabled, places: places, soundsEnabled: soundsEnabled, openWorldsAtLaunch: openWorldsAtLaunch, useCallSignals: useCallSignals, heroName: heroName, welcomed: welcomed, heroLook: heroLook, setupDone: setupDone, meetingHeadsUp: meetingHeadsUp, meetingTitles: meetingTitles, alarm: alarm, smartTasks: smartTasks)) else { return }
         try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: fileURL, options: [.atomic])
     }

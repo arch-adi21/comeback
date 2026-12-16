@@ -21,6 +21,10 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
     let tracker: FocusTracker
     let rules: RuleStore
     let meetingLog = MeetingLog()
+    /// Counts sleep, study and similar tasks from how the Mac is used. Only timestamps and app names are used; nothing is sent anywhere.
+    let brain = SmartBrain(presence: PresenceLog(fileURL: PresenceLog.defaultURL()))
+    var tasksProvider: (() -> [TodoTask])?
+    var onSmart: ((SmartOutput) -> Void)?
     /// Called with attended meeting seconds and the meeting title (only when you opted in to titles).
     var onMeetingTime: ((Double, String?) -> Void)?
     /// What the app decided about the current moment, and why. Shown to you; titles are never stored.
@@ -49,6 +53,9 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         self.rules = rules
         super.init()
         location.delegate = self
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.brain.presence.noteSystemSleep(at: Date()); self?.brain.presence.save()
+        }
         fast = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.sample() }
         slow = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.refreshContext() }
         fast?.tolerance = 1.0; slow?.tolerance = 10      // let the system batch wake-ups with other work
@@ -76,6 +83,9 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         refreshContext()
     }
+
+    /// For `--snapshot-panel` only: sample meetings so the layout can be rendered to a picture.
+    func loadSampleMeetings(_ m: [Meeting]) { meetings = m; calendarOK = true }
 
     /// Asks only for Calendar (used by the Meetings card).
     func requestCalendar() {
@@ -113,6 +123,10 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         let now = Date()
         let elapsed = min(now.timeIntervalSince(lastSample), slowMode ? 40 : 10)   // a sleep gap never counts as focus
         lastSample = now
+        // Sleep and away detection need only the idle time, so they work with focus sensing off.
+        if settings.smartTasks, let tasks = tasksProvider?() {
+            onSmart?(brain.tick(now: now, idle: idleProbe, app: nil, titleLower: nil, level: nil, seconds: elapsed, tasks: tasks))
+        }
         guard settings.sensingEnabled, let front = NSWorkspace.shared.frontmostApplication else { return }
         accessibilityOK = AXIsProcessTrusted()
         let name = front.localizedName ?? "Unknown"
@@ -136,6 +150,10 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         category = j.category
         // The title is used only here, to judge. Only the app name, level and seconds are stored.
         suggestion = j.kind == .normal ? ActivityClassifier.suggestedRule(app: name, title: title) : nil
+        // Study, reading, writing and so on: counted from the app (and window title, used here and thrown away).
+        if settings.smartTasks, j.kind == .normal, let tasks = tasksProvider?() {
+            onSmart?(brain.tick(now: now, idle: idle, app: name, titleLower: (title ?? "").lowercased(), level: j.level, seconds: elapsed, tasks: tasks))
+        }
         let step = tracker.record(app: name, judgement: j, seconds: elapsed, attended: status.attended)
         if status.attended {
             let m = MeetingLogic.current(now: now, meetings: meetings)

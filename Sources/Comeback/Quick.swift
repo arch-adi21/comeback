@@ -31,6 +31,7 @@ final class QuickBar: ObservableObject {
         let p = withAlarm(QuickParser.parse(line))
         if line.trimmingCharacters(in: .whitespaces).isEmpty { preview = ""; previewIsError = false; return }
         preview = p.summary()
+        if case .task(let t) = p, let hint = SmartCatalog.hint(forTitle: t.title) { preview += "  \u{00B7}  " + hint }
         if case .invalid = p { previewIsError = true } else { previewIsError = false }
     }
 
@@ -84,6 +85,7 @@ final class QuickBar: ObservableObject {
         case .resumeNudges: nudges.resume()
         case .sensing(let on): if on { hub.turnOn() } else { hub.turnOff() }
         case .openWorlds: WorldsWindowController.shared.show()
+        case .goingToSleep: hub.brain.markBedtime(now: Date())
         }
     }
 }

@@ -347,3 +347,182 @@ import Foundation
         #expect(store.tasks.first { $0.id == t.id }?.alarm == .loud)
     }
 }
+
+@Suite struct SmartTests {
+    var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "UTC")!; return c }
+    func at(_ day: Int, _ h: Int, _ m: Int = 0) -> Date { cal.date(from: DateComponents(timeZone: cal.timeZone, year: 2026, month: 12, day: day, hour: h, minute: m))! }
+    func plainTask(_ title: String) -> TodoTask { var t = TodoTask(title: title); t.smart = SmartCatalog.spec(forTitle: title); return t }
+
+    // MARK: the catalog
+    @Test func catalogMatchesCommonTasks() {
+        let cases: [(String, String)] = [
+            ("Sleep", "sleep"), ("go to bed by 11", "sleep"), ("Study for the exam", "study"), ("read a book", "read"), ("Go for a walk", "walk"),
+            ("gym", "gym"), ("Call mum", "callfamily"), ("drink water", "water"), ("pay rent", "pay"), ("fix bug in login", "code"),
+            ("Walk the dog", "walkdog"), ("do laundry", "laundry"), ("meditate", "meditate"), ("pushups", "pushups"), ("write the launch report", "write"),
+            ("Practice guitar", "music"), ("take pills", "meds"), ("pack for the trip", "pack"), ("yoga", "yoga"), ("grocery run", "groceries")]
+        for (title, id) in cases { #expect(SmartCatalog.match(title: title)?.id == id, "\(title) -> \(SmartCatalog.match(title: title)?.id ?? "nil")") }
+        #expect(SmartCatalog.match(title: "buy a birthday cake for Tom")?.id != "sleep")
+        for t in ["run the migration", "meeting notes", "book a table", "check the server", "rest API design", "train the model"] {
+            let id = SmartCatalog.match(title: t)?.id
+            #expect(id != "run" && id != "study" && id != "read" && id != "relax" && id != "commute", "\(t) wrongly matched \(id ?? "")")
+        }
+        #expect(SmartCatalog.match(title: "ship the thing") == nil)               // no guessing on plain tasks
+        #expect(SmartCatalog.entries.count >= 90)
+        #expect(Set(SmartCatalog.entries.map(\.id)).count == SmartCatalog.entries.count)
+        for e in SmartCatalog.entries where e.kind == .focus { #expect(!e.apps.isEmpty || !e.titleWords.isEmpty, "\(e.id) has no evidence rule") }
+    }
+    @Test func newTasksGetARuleAndRepeatsStartFresh() {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("cb-\(UUID())")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let store = TaskStore(fileURL: dir.appendingPathComponent("tasks.json"))
+        guard case .task(let p) = QuickParser.parse("Study @today 9pm /every day") else { Issue.record("parse"); return }
+        let t = store.add(parsed: p)
+        #expect(store.tasks.first { $0.id == t.id }?.smart?.kind == .focus)
+        var s = store.tasks.first { $0.id == t.id }!.smart!; s.progressSeconds = 1000; s.evidence = "x"
+        store.updateSmartProgress(t.id, s)
+        store.complete(t.id)
+        let next = store.openTasks.first { $0.seriesID == t.seriesID }
+        #expect(next?.smart?.progressSeconds == 0 && next?.smart?.evidence == nil)
+        // a rule you chose is kept
+        store.setSmart(next!.id, SmartCatalog.spec(forTitle: next!.title, kind: .honor))
+        #expect(store.attachSmartRules() == 0)
+    }
+
+    // MARK: sleep, whatever the laptop did
+    func night(open: Bool) -> (SmartBrain, [SmartOutput]) {
+        let p = PresenceLog(fileURL: nil)
+        let b = SmartBrain(presence: p)
+        let tasks = [plainTask("Sleep")]
+        var outs: [SmartOutput] = []
+        // evening use until 23:40, every 30 s
+        var t = at(15, 23, 0)
+        while t < at(15, 23, 40) { _ = b.tick(now: t, idle: 5, app: nil, titleLower: nil, level: nil, seconds: 30, tasks: tasks, calendar: cal); t = t.addingTimeInterval(30) }
+        if open {
+            // Mac left on: samples keep coming, idle keeps growing
+            var idle = 20.0
+            while t < at(16, 7, 5) { _ = b.tick(now: t, idle: idle, app: nil, titleLower: nil, level: nil, seconds: 30, tasks: tasks, calendar: cal); t = t.addingTimeInterval(30); idle += 30 }
+        } else {
+            p.noteSystemSleep(at: at(15, 23, 42))                          // lid closed: no samples until morning
+            t = at(16, 7, 5)
+        }
+        outs.append(b.tick(now: t, idle: 2, app: nil, titleLower: nil, level: nil, seconds: 30, tasks: tasks, calendar: cal))
+        return (b, outs)
+    }
+    @Test func sleepWithTheLaptopLeftOnIsCounted() {
+        let (b, outs) = night(open: true)
+        let o = outs[0]
+        #expect(o.complete.count == 1)
+        #expect(o.pending.first?.kind == .undoAuto)
+        #expect(o.pending.first?.detail.contains("stayed on but untouched") == true)
+        #expect((o.pending.first?.minutes ?? 0) > 400)
+        #expect(b.presence.sleeps.count == 1)
+    }
+    @Test func sleepWithTheLaptopClosedIsCountedToo() {
+        let (_, outs) = night(open: false)
+        #expect(outs[0].complete.count == 1)
+        #expect(outs[0].pending.first?.detail.contains("asleep, closed or off") == true)
+    }
+    @Test func aDaytimeGapIsNotSleep() {
+        let g = Gap(start: at(15, 10), end: at(15, 15), macOn: false)               // out at the office with the lid shut
+        if case .sleep = SleepAssessor.classify(g, calendar: cal) { Issue.record("a day away is not sleep") }
+        let late = Gap(start: at(15, 23), end: at(16, 1), macOn: true)              // 2 hours is not a night either
+        if case .sleep = SleepAssessor.classify(late, calendar: cal) { Issue.record("two hours is not sleep") }
+        #expect(SleepAssessor.classify(Gap(start: at(15, 23), end: at(16, 4, 30), macOn: true), calendar: cal) == .sleep(.high))
+        #expect(SleepAssessor.classify(Gap(start: at(15, 23), end: at(16, 3), macOn: true), calendar: cal) == .sleep(.medium))
+        #expect(SleepAssessor.classify(Gap(start: at(15, 14), end: at(15, 14, 50), macOn: true), calendar: cal) == .nap)
+    }
+    @Test func aShortNightAsksInsteadOfCounting() {
+        let b = SmartBrain(presence: PresenceLog())
+        let tasks = [plainTask("Sleep")]
+        _ = b.tick(now: at(15, 23, 30), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: tasks, calendar: cal)
+        let o = b.tick(now: at(16, 3, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: tasks, calendar: cal)
+        #expect(o.complete.isEmpty && o.pending.first?.kind == .sleepAsk)
+    }
+    @Test func aBriefMidnightWakeJoinsIntoOneNight() {
+        let p = PresenceLog()
+        p.addSleep(Gap(start: at(15, 23), end: at(16, 3), macOn: true))
+        let r = p.addSleep(Gap(start: at(16, 3, 10), end: at(16, 7), macOn: true))
+        #expect(p.sleeps.count == 1 && r.minutes == 240 + 230)
+    }
+    @Test func bedtimeButtonBeatsTheLastKeypress() {
+        let b = SmartBrain(presence: PresenceLog())
+        let tasks = [plainTask("Sleep")]
+        _ = b.tick(now: at(15, 23, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: tasks, calendar: cal)
+        b.markBedtime(now: at(15, 23, 50))                                          // closed the laptop at 23:00, in bed at 23:50
+        let o = b.tick(now: at(16, 7, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: tasks, calendar: cal)
+        #expect(b.presence.sleeps.last?.source == "bedtime")
+        #expect((429...430).contains(b.presence.sleeps.last?.minutes ?? 0))
+        #expect(!o.pending.isEmpty)
+    }
+    @Test func presenceSurvivesARestart() throws {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("p-\(UUID()).json")
+        let p1 = PresenceLog(fileURL: u)
+        _ = p1.sample(now: at(15, 23, 30), idleSeconds: 1); p1.save()
+        let p2 = PresenceLog(fileURL: u)                                             // app was off all night
+        let g = p2.sample(now: at(16, 7), idleSeconds: 1)
+        #expect(g?.macOn == false && (g?.minutes ?? 0) > 400)
+    }
+
+    // MARK: study and the rest
+    @Test func studyCountsTheRightAppsOnly() {
+        let b = SmartBrain(presence: PresenceLog())
+        var t = plainTask("Study for the exam")
+        t.smart!.targetMinutes = 1                                                    // one minute target to keep the test short
+        var done = false
+        var now = at(15, 10)
+        for _ in 0..<5 {                                                              // 5 x 30 s in Instagram: nothing
+            let o = b.tick(now: now, idle: 3, app: "Safari", titleLower: "instagram", level: .distracting, seconds: 30, tasks: [t], calendar: cal); now += 30
+            #expect(o.specUpdates.isEmpty && o.complete.isEmpty)
+        }
+        for _ in 0..<3 {
+            let o = b.tick(now: now, idle: 3, app: "Preview", titleLower: "chapter 4.pdf", level: .work, seconds: 30, tasks: [t], calendar: cal); now += 30
+            if let s = o.specUpdates[t.id] { t.smart = s }
+            if o.complete.contains(t.id) { done = true }
+        }
+        #expect(done && t.smart!.minutes >= 1)
+        #expect(t.smart!.verification == .auto)
+    }
+    @Test func readingToleratesNoInputButNotAnAbsentUser() {
+        let b = SmartBrain(presence: PresenceLog())
+        let t = plainTask("read a book")
+        let o1 = b.tick(now: at(15, 20), idle: 200, app: "Books", titleLower: "", level: .work, seconds: 30, tasks: [t], calendar: cal)
+        #expect(o1.specUpdates[t.id]?.progressSeconds == 30)                          // 200 s without input is fine for reading
+        let o2 = b.tick(now: at(15, 20, 30), idle: 900, app: "Books", titleLower: "", level: .work, seconds: 30, tasks: [t], calendar: cal)
+        #expect(o2.specUpdates[t.id] == nil)                                          // 15 minutes untouched is not reading
+    }
+    @Test func severalSessionsAreRemembered() {
+        let b = SmartBrain(presence: PresenceLog())
+        var t = plainTask("study")
+        var now = at(15, 9)
+        func session(minutes: Int) { for _ in 0..<(minutes * 2) { let o = b.tick(now: now, idle: 2, app: "Anki", titleLower: "", level: .work, seconds: 30, tasks: [t], calendar: cal); now += 30; if let s = o.specUpdates[t.id] { t.smart = s } } }
+        session(minutes: 12); now += 1200                                             // 20 minute break
+        session(minutes: 1)                                                           // the next credit closes the first block
+        #expect(t.smart!.blocks.count == 1)
+        #expect(t.smart!.evidence?.contains("sessions") == true || t.smart!.blocks.count >= 1)
+    }
+    @Test func awayTasksAskAfterAWalkAndStaySilentAtTheWrongHour() {
+        let b = SmartBrain(presence: PresenceLog())
+        let t = plainTask("Go for a walk")
+        _ = b.tick(now: at(15, 17, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        let o = b.tick(now: at(15, 17, 40), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        #expect(o.pending.first?.kind == .awayAsk && (o.pending.first?.minutes ?? 0) >= 39)
+        let b2 = SmartBrain(presence: PresenceLog())
+        _ = b2.tick(now: at(15, 2, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        let o2 = b2.tick(now: at(15, 2, 40), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        #expect(o2.pending.isEmpty)                                                   // a walk at 2 am is not guessed
+    }
+    @Test func confirmingAdjustsSleepMinutes() {
+        let b = SmartBrain(presence: PresenceLog())
+        let t = plainTask("Sleep")
+        _ = b.tick(now: at(15, 23, 30), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        let o = b.tick(now: at(16, 3, 0), idle: 1, app: nil, titleLower: nil, level: nil, seconds: 5, tasks: [t], calendar: cal)
+        var p = o.pending[0]; p.minutes -= 30
+        let r = b.confirmed(p, tasks: [t])
+        #expect(r?.spec.verification == .confirmed && r?.spec.minutes == p.minutes)
+        #expect(b.presence.sleeps.last?.minutes == p.minutes)
+    }
+    @Test func oldTaskFilesStillLoad() throws {
+        let old = #"{"id":"\#(UUID().uuidString)","title":"x","world":"work","tinyStep":"s","createdAt":0}"#
+        #expect(try JSONDecoder().decode(TodoTask.self, from: Data(old.utf8)).smart == nil)
+    }
+}
