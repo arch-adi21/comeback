@@ -145,6 +145,9 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         creditedWorld = onActivity?(j, elapsed, step)
     }
 
+    /// Meeting state from the calendar alone (used by alarms when focus sensing is off).
+    var meetingStateFromCalendar: MeetingState { settings.meetingHeadsUp || settings.sensingEnabled ? meeting : .none }
+
     /// The meeting state the nudges and reminders should obey: your calendar, corrected by what is really happening.
     var effectiveMeeting: MeetingState {
         if callStatus.inMeeting {

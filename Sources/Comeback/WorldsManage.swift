@@ -191,6 +191,10 @@ struct SettingsDrawer: View {
                     Button("Take the guided tour again") { withAnimation(.smooth) { model.closePanels(); settings.welcomed = false } }
                 }
 
+                section("ALARMS") {
+                    AlarmSettingsSection()
+                }
+
                 section("PERMISSIONS") {
                     Text("Comeback asks only for what it needs, and everything stays on this Mac.").font(.caption).foregroundStyle(.white.opacity(0.5))
                     Button("Review permissions and setup") { withAnimation(.smooth) { model.closePanels(); settings.setupDone = false } }
@@ -307,3 +311,45 @@ struct SettingsDrawer: View {
     }
 }
 
+
+
+/// Sound and limits for loud (!) and relentless (!!) alarms, with a way to hear each one.
+struct AlarmSettingsSection: View {
+    @EnvironmentObject var settings: SettingsStore
+    @ObservedObject private var center = AlarmCenter.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Add ! (loud) or !! (relentless) to a task or reminder, or tap the bell next to the quick bar. It keeps sounding, with the screen taken over, until you stop it.")
+                .font(.caption).foregroundStyle(.white.opacity(0.55))
+            ForEach(AlarmSounds.all) { s in
+                HStack(spacing: 8) {
+                    Image(systemName: settings.alarm.soundID == s.id ? "largecircle.fill.circle" : "circle").foregroundStyle(Mystic.gold)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(s.name).font(.caption.weight(.semibold)).foregroundStyle(.white)
+                        Text(s.blurb).font(.caption2).foregroundStyle(.white.opacity(0.5)).lineLimit(2)
+                    }
+                    Spacer()
+                    Button { center.preview(soundID: s.id) } label: { Image(systemName: "play.fill") }.buttonStyle(.plain).foregroundStyle(.white.opacity(0.8)).help("Hear it for 3 seconds")
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { settings.alarm.soundID = s.id }
+            }
+            Stepper("Snooze: \(settings.alarm.snoozeMinutes) min", value: $settings.alarm.snoozeMinutes, in: 1...30).font(.caption)
+            Stepper("Stops by itself after \(settings.alarm.maxMinutes) min", value: $settings.alarm.maxMinutes, in: 1...60).font(.caption)
+            Stepper("Volume climbs over \(settings.alarm.rampSeconds) s", value: $settings.alarm.rampSeconds, in: 0...180, step: 15).font(.caption)
+            Toggle("Raise the Mac's volume while it rings (then put it back)", isOn: $settings.alarm.raiseSystemVolume).font(.caption)
+            if settings.alarm.raiseSystemVolume {
+                Stepper("Ring at \(settings.alarm.systemVolume)% volume", value: $settings.alarm.systemVolume, in: 30...100, step: 5).font(.caption)
+            }
+            Toggle("Relentless: type a word to stop it", isOn: $settings.alarm.challenge).font(.caption)
+            HStack {
+                Button("Test loud") { center.test(level: .loud) }
+                Button("Test relentless") { center.test(level: .relentless) }
+            }
+            Text("Needs the Mac awake and Comeback running. A sleeping Mac cannot ring; for early wake-ups keep it plugged in and awake. Focus modes silence notifications but not this alarm.")
+                .font(.caption2).foregroundStyle(.white.opacity(0.4))
+        }
+        .toggleStyle(.checkbox).foregroundStyle(.white)
+    }
+}

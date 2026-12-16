@@ -8,6 +8,7 @@ public struct ParsedTask: Equatable {
     public var place: PlaceHint?
     public var recurrence: Recurrence?
     public var isBoss = false
+    public var alarm: AlarmLevel = .off
 }
 
 public struct ParsedReminder: Equatable {
@@ -16,6 +17,7 @@ public struct ParsedReminder: Equatable {
     public var schedule: ReminderSchedule?
     public var once: Date?
     public var place: PlaceHint?
+    public var alarm: AlarmLevel = .off
 }
 
 public enum QuickAction: Equatable {
@@ -73,13 +75,15 @@ public enum QuickParser {
 
     // MARK: tasks
     private static func task(_ tokens: [String], now: Date, cal: Calendar, fallbackWorld: World) -> ParsedInput {
-        var world: World?, due: Date?, hasTime = false, place: PlaceHint?, boss = false
+        var world: World?, due: Date?, hasTime = false, place: PlaceHint?, boss = false, alarm = AlarmLevel.off
         var every: Every?, words: [String] = []
         var i = 0
         while i < tokens.count {
             let t = tokens[i], low = t.lowercased()
             if low.hasPrefix("#"), world == nil, let w = World.match(String(low.dropFirst())) { world = w; i += 1; continue }
             if low == "/boss" { boss = true; i += 1; continue }
+            if low == "!" { alarm = max(alarm, .loud); i += 1; continue }
+            if low == "!!" { alarm = .relentless; i += 1; continue }
             if low == "/every" {
                 let (e, used) = parseEvery(Array(tokens[(i + 1)...]))
                 guard let e = e else { return .invalid("After /every use: day, weekday, week, month, mon,wed, or 2 days") }
@@ -95,6 +99,7 @@ public enum QuickParser {
         let title = words.joined(separator: " ").trimmingCharacters(in: .whitespaces)
         guard !title.isEmpty else { return .invalid("Add some text for the task") }
 
+        if alarm != .off && due == nil && every == nil { return .invalid("An alarm needs a time: add @7am or @in 30m") }
         var rec: Recurrence?
         switch every {
         case .none: break
@@ -107,7 +112,7 @@ public enum QuickParser {
             }
         }
         return .task(ParsedTask(title: title, world: world ?? fallbackWorld, due: due, dueHasTime: hasTime,
-                                place: place, recurrence: rec, isBoss: boss))
+                                place: place, recurrence: rec, isBoss: boss, alarm: alarm))
     }
 
     // MARK: reminders
@@ -127,11 +132,13 @@ public enum QuickParser {
     }
 
     private static func remind(_ tokens: [String], now: Date, cal: Calendar) -> ParsedInput {
-        var due: Date?, hasTime = false, clockMinute: Int?, place: PlaceHint?
+        var due: Date?, hasTime = false, clockMinute: Int?, place: PlaceHint?, alarm = AlarmLevel.off
         var every: Every?, words: [String] = []
         var i = 0
         while i < tokens.count {
             let t = tokens[i], low = t.lowercased()
+            if low == "!" { alarm = max(alarm, .loud); i += 1; continue }
+            if low == "!!" { alarm = .relentless; i += 1; continue }
             if low == "/every" {
                 let (e, used) = parseEvery(Array(tokens[(i + 1)...]))
                 guard let e = e else { return .invalid("After /every use: day, weekday, mon,wed, or 2h / 90m") }
@@ -149,19 +156,19 @@ public enum QuickParser {
 
         switch every {
         case .minutes(let m)?:
-            return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .interval(every: m, from: 8 * 60, to: 21 * 60), once: nil, place: place))
+            return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .interval(every: m, from: 8 * 60, to: 21 * 60), once: nil, place: place, alarm: alarm))
         case .recurrence(let r)?:
             guard let minute = clockMinute else { return .invalid("Add a time, e.g. /remind stand-up @10am /every weekday") }
             switch r.kind {
             case .monthly: return .invalid("Use a repeating task for monthly things")
-            case .weekdays: return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: minute, weekdays: r.weekdays), once: nil, place: place))
+            case .weekdays: return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: minute, weekdays: r.weekdays), once: nil, place: place, alarm: alarm))
             case .days:
                 guard r.interval == 1 else { return .invalid("Reminders repeat daily, on weekdays, or every N minutes/hours") }
-                return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: minute), once: nil, place: place))
+                return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: minute), once: nil, place: place, alarm: alarm))
             }
         case nil:
             guard let d = due, hasTime else { return .invalid("Add a time, e.g. @5pm or @in 30m") }
-            return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: clockMinute ?? 0), once: d, place: place))
+            return .reminder(ParsedReminder(title: title, presetKey: nil, schedule: .at(minute: clockMinute ?? 0), once: d, place: place, alarm: alarm))
         }
     }
 
@@ -265,10 +272,12 @@ public extension ParsedInput {
             if let pl = t.place { p.append("at \(pl.rawValue)") }
             if let r = t.recurrence { p.append("repeats " + r.summary) }
             if t.isBoss { p.append("BOSS") }
+            if t.alarm != .off { p.append(t.alarm.title.uppercased()) }
             return p.joined(separator: " \u{00B7} ")
         case .reminder(let r):
-            if let o = r.once { return "Reminder \u{00B7} \(when(o, true))" }
-            return "Reminder \u{00B7} " + (r.schedule?.summary ?? "")
+            let a = r.alarm == .off ? "" : " \u{00B7} " + r.alarm.title.uppercased()
+            if let o = r.once { return "Reminder \u{00B7} \(when(o, true))" + a }
+            return "Reminder \u{00B7} " + (r.schedule?.summary ?? "") + a
         case .action(let a):
             switch a {
             case .startTop: return "Start your newest open task"

@@ -7,15 +7,16 @@ and a friendly hero levels up with you. Nothing ever shrinks.
 Free and open source (code: MIT, all art: CC0). No account, no network, no tracking.
 
 ## Download
-**Latest: [Comeback 0.4.0](https://github.com/arch-adi21/comeback/releases/latest)**
+**Latest: [Comeback 0.5.0](https://github.com/arch-adi21/comeback/releases/latest)**
 
 | Version | Files | Notes |
 |---|---|---|
-| [0.4.0](https://github.com/arch-adi21/comeback/releases/tag/v0.4.0) | `Comeback-0.4.0.dmg`, `Comeback-0.4.0.zip`, `SHA256SUMS-0.4.0.txt` | Current. macOS 15 or newer. |
+| [0.5.0](https://github.com/arch-adi21/comeback/releases/tag/v0.5.0) | `Comeback-0.5.0.dmg`, `Comeback-0.5.0.zip`, `SHA256SUMS-0.5.0.txt` | Current. macOS 15 or newer. |
+| [0.4.0](https://github.com/arch-adi21/comeback/releases/tag/v0.4.0) | `Comeback-0.4.0.dmg`, `Comeback-0.4.0.zip`, `SHA256SUMS-0.4.0.txt` | Previous. macOS 15 or newer. |
 | [0.3.0](https://github.com/arch-adi21/comeback/releases/tag/v0.3.0) | `Comeback-0.3.0.dmg`, `Comeback-0.3.0.zip`, `SHA256SUMS-0.3.0.txt` | Previous. macOS 15 or newer. |
 | [0.2.0](https://github.com/arch-adi21/comeback/releases/tag/v0.2.0) | `Comeback-0.2.0.dmg`, `Comeback-0.2.0.zip`, `SHA256SUMS-0.2.0.txt` | Previous. |
 
-All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.4.0.txt`. See `CHANGELOG.md` for what changed.
+All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.5.0.txt`. See `CHANGELOG.md` for what changed.
 
 ## Install
 1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into **Applications**.
@@ -74,6 +75,18 @@ Comeback reads meetings from the **Calendar app that comes with your Mac**, thro
 - A meeting you have declined still appears for now, because Comeback does not check your reply status yet.
 - Subscribed (link) calendars update only as often as their refresh setting, so a brand-new meeting can show up late.
 - If a meeting is missing in Comeback, first check that it appears in the Calendar app. If it is not there, the problem is the account sync, not Comeback.
+
+## Loud alarms for what you must not miss
+
+Normal reminders are gentle on purpose. For the few things that must not slip (waking up, a payment, a flight), add an alarm:
+- Type `!` (loud) or `!!` (relentless) after the task: `wake up @7am /every day !!`. It needs a time.
+- Or click the **bell** next to the quick bar before you press Return. Each click cycles Normal, Loud, Relentless. Right-click a task, or click the bell on a reminder, to change it later.
+
+An alarm loops the noise you chose and takes over the screen until you stop it. **Loud** waits during calendar meetings. **Relentless** rings through them, starts quiet and climbs to full volume, keeps returning to the front, and asks you to type a word to stop it (3 snoozes at most). Every alarm stops by itself after 10 minutes and leaves a "Missed alarm" notification.
+
+Pick the noise and tune snooze, climb time and volume in **Settings, ALARMS** (each noise has a play button; "Test" buttons run a 15 second alarm). While it rings, Comeback raises the Mac's volume and puts it back afterwards. You can turn that off.
+
+Limits: the Mac must be awake and Comeback running; a sleeping Mac cannot ring, so for an early wake-up keep it plugged in and awake. Focus modes silence notifications, not this alarm.
 
 ## First minute
 - Click the bolt. Type a task and press Return. Try: `write report #work @tomorrow 5pm`

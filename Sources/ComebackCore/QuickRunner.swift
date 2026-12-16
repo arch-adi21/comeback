@@ -32,7 +32,7 @@ public enum QuickRunner {
                 return bad("Unknown reminder")
             }
             let item = ReminderItem(title: r.title, enabled: true, schedule: r.schedule ?? .at(minute: 0),
-                                    place: r.place, once: r.once, symbol: "bell")
+                                    place: r.place, once: r.once, symbol: r.alarm == .off ? "bell" : r.alarm.symbol, alarm: r.alarm)
             reminders.add(item)
             return ok("Reminder set: \(r.title) \u{2014} " + ParsedInput.reminder(r).summary(now: now, calendar: calendar).replacingOccurrences(of: "Reminder \u{00B7} ", with: ""))
 

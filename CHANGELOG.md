@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+- Loud (`!`) and relentless (`!!`) alarms for the things you must not miss, such as waking up. Add the marker to a task or reminder, use the bell button next to the quick bar, or right-click a task.
+- Alarms loop a noise and take over the screen until you stop them. Relentless ones climb in volume, ring through meetings, return to the front, and ask you to type a word to stop.
+- Eleven noises to choose from (smoke detector, klaxon, siren, bedside beeper, buzzer, alarm bells, foghorn and four Mac sounds), with a play button for each, plus settings for snooze, auto-stop, volume climb and ring volume.
+- The Mac's volume is raised while an alarm rings and put back afterwards (can be turned off). The Mac is kept awake while it rings; a sleeping Mac cannot ring.
+- README: how to connect Google, Outlook and work calendars.
+
 ## 0.4.0
 - Attended meetings now count: time with evidence you were there counts as Work in the focus score (never as deep work), and pays XP (1 per 2 minutes, up to 45 a day, into the matching world or your Work world).
 - Meetings you booked but never joined are not counted as attended.

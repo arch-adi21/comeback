@@ -59,11 +59,14 @@ public struct ReminderItem: Codable, Identifiable, Equatable {
     /// A one-time reminder ("/remind call mum @5pm"). It switches itself off after it fires.
     public var once: Date?
     public var symbol: String = "bell"
+    /// Optional so older reminders.json files still load. nil means a normal reminder.
+    public var alarm: AlarmLevel?
+    public var level: AlarmLevel { alarm ?? .off }
 
     public init(title: String, presetKey: String? = nil, enabled: Bool = true, schedule: ReminderSchedule,
-                place: PlaceHint? = nil, once: Date? = nil, symbol: String = "bell") {
+                place: PlaceHint? = nil, once: Date? = nil, symbol: String = "bell", alarm: AlarmLevel = .off) {
         self.title = title; self.presetKey = presetKey; self.enabled = enabled; self.schedule = schedule
-        self.place = place; self.once = once; self.symbol = symbol
+        self.place = place; self.once = once; self.symbol = symbol; self.alarm = alarm == .off ? nil : alarm
     }
 }
 
@@ -91,6 +94,7 @@ public struct ReminderFire: Equatable {
     public var title: String
     public var isRepeat: Bool
     public var isOneOff: Bool
+    public var alarm: AlarmLevel = .off
 }
 
 /// Decides when reminders fire. Pure logic. Rules (from your choices):
@@ -116,18 +120,20 @@ public final class ReminderEngine {
         var out: [ReminderFire] = []
         var inMeeting = false
         if case .inMeeting = meeting { inMeeting = true }
-        let blocked = inMeeting || away
         let live = Set(items.filter(\.enabled).map(\.id))
         for k in state.keys where !live.contains(k) { state[k] = nil }
 
         for item in items where item.enabled {
+            // A loud alarm only waits for meetings; a relentless one does not wait for anything (that is the point of it).
+            let lvl = item.level
+            let blocked = (inMeeting && lvl != .relentless) || (away && lvl == .off)
             var st = state[item.id] ?? State()
             if st.consumed { state[item.id] = st; continue }
             if st.nextDue == nil { st.nextDue = item.once ?? item.schedule.next(after: now, calendar: calendar) }
 
             // the single repeat for an ignored (or snoozed) reminder
             if let r = st.repeatAt, now >= r, !blocked {
-                out.append(ReminderFire(id: item.id, title: item.title, isRepeat: true, isOneOff: false))
+                out.append(ReminderFire(id: item.id, title: item.title, isRepeat: true, isOneOff: false, alarm: lvl))
                 st.repeatAt = nil
             }
 
@@ -136,7 +142,7 @@ public final class ReminderEngine {
                 if item.once != nil {
                     if now.timeIntervalSince(due) > maxHold { st.nextDue = nil; st.consumed = true }   // too stale: drop it quietly
                     else if !blocked {
-                        out.append(ReminderFire(id: item.id, title: item.title, isRepeat: false, isOneOff: true))
+                        out.append(ReminderFire(id: item.id, title: item.title, isRepeat: false, isOneOff: true, alarm: lvl))
                         st.nextDue = nil; st.consumed = true
                     }
                 } else if placeWrong {
@@ -147,8 +153,8 @@ public final class ReminderEngine {
                         st.nextDue = item.schedule.next(after: now, calendar: calendar); st.heldSince = nil
                     }
                 } else {
-                    out.append(ReminderFire(id: item.id, title: item.title, isRepeat: false, isOneOff: false))
-                    st.repeatAt = now.addingTimeInterval(repeatAfter)
+                    out.append(ReminderFire(id: item.id, title: item.title, isRepeat: false, isOneOff: false, alarm: lvl))
+                    if lvl == .off { st.repeatAt = now.addingTimeInterval(repeatAfter) }
                     st.nextDue = item.schedule.next(after: now, calendar: calendar)
                     st.heldSince = nil
                 }
@@ -207,6 +213,10 @@ public final class ReminderStore: ObservableObject {
     @discardableResult
     public func add(_ item: ReminderItem) -> ReminderItem { items.append(item); save(); return item }
     public func remove(_ id: UUID) { items.removeAll { $0.id == id }; save() }
+    public func setAlarm(_ id: UUID, _ level: AlarmLevel) {
+        guard let i = items.firstIndex(where: { $0.id == id }) else { return }
+        items[i].alarm = level == .off ? nil : level; save()
+    }
     public var active: [ReminderItem] { items.filter(\.enabled) }
 
     private func save() {

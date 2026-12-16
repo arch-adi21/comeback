@@ -263,3 +263,87 @@ import Foundation
         #expect(MeetingCredit.world(title: "Atlas sprint review", worlds: ws).id == "atlas")
     }
 }
+
+@Suite struct AlarmTests {
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    func task(_ s: String) -> ParsedTask? { if case .task(let t) = QuickParser.parse(s, now: Date(timeIntervalSince1970: 1_800_000_000)) { return t }; return nil }
+
+    @Test func bangMarkersOnTasks() {
+        #expect(task("wake up @7am /every day !!")?.alarm == .relentless)
+        #expect(task("pay rent @tomorrow 9am !")?.alarm == .loud)
+        #expect(task("call mum! @5pm")?.alarm == .off)            // an exclamation inside a word is just text
+        #expect(task("call mum! @5pm")?.title == "call mum!")
+        if case .invalid = QuickParser.parse("wake up !!") {} else { Issue.record("alarm without a time must be rejected") }
+    }
+    @Test func bangMarkersOnReminders() {
+        if case .reminder(let r) = QuickParser.parse("/remind take pills @in 30m !") { #expect(r.alarm == .loud) } else { Issue.record("not a reminder") }
+    }
+    @Test func relentlessIgnoresMeetingsAndAway() {
+        let eng = ReminderEngine()
+        let item = { (lvl: AlarmLevel) in ReminderItem(title: "x", schedule: .at(minute: 0), once: self.t0.addingTimeInterval(10), alarm: lvl) }
+        let inMeeting = MeetingState.inMeeting(until: t0.addingTimeInterval(3600))
+        let late = t0.addingTimeInterval(20)
+        #expect(eng.tick(now: late, items: [item(.off)], meeting: inMeeting, place: .unknown, away: false).isEmpty)
+        let eng2 = ReminderEngine()
+        #expect(eng2.tick(now: late, items: [item(.loud)], meeting: inMeeting, place: .unknown, away: false).isEmpty)      // loud waits for the meeting
+        let eng3 = ReminderEngine()
+        #expect(eng3.tick(now: late, items: [item(.relentless)], meeting: inMeeting, place: .unknown, away: true).first?.alarm == .relentless)
+        let eng4 = ReminderEngine()
+        #expect(eng4.tick(now: late, items: [item(.loud)], meeting: .none, place: .unknown, away: true).first?.alarm == .loud)  // loud rings even when you are away
+    }
+    @Test func alarmsDoNotGetTheTenMinuteStillThereRepeat() {
+        let eng = ReminderEngine()
+        let item = ReminderItem(title: "x", schedule: .at(minute: 0), once: nil, alarm: .loud)
+        var it = item; it.schedule = .interval(every: 5, from: 0, to: 24 * 60)
+        _ = eng.tick(now: t0, items: [it], meeting: .none, place: .unknown, away: false)
+        // nothing should be queued as a repeat for an alarm
+        #expect(eng.tick(now: t0.addingTimeInterval(11 * 60), items: [it], meeting: .none, place: .unknown, away: false).allSatisfy { !$0.isRepeat })
+    }
+    @Test func volumeRampsAndExpires() {
+        let prefs = AlarmPrefs()
+        let s = AlarmSession(id: "a", title: "t", level: .relentless, startedAt: t0, word: "UP")
+        #expect(abs(s.volume(now: t0, prefs: prefs) - 0.35) < 0.001)
+        #expect(s.volume(now: t0.addingTimeInterval(22), prefs: prefs) > 0.6)
+        #expect(s.volume(now: t0.addingTimeInterval(60), prefs: prefs) == 1)
+        #expect(!s.expired(now: t0.addingTimeInterval(9 * 60), prefs: prefs))
+        #expect(s.expired(now: t0.addingTimeInterval(11 * 60), prefs: prefs))
+        #expect(s.challengeOK(" up ") && !s.challengeOK("down"))
+        #expect(s.needsChallenge(prefs: prefs))
+        var l = AlarmSession(id: "b", title: "t", level: .loud, startedAt: t0); #expect(!l.needsChallenge(prefs: prefs))
+        l.snoozes = 10; #expect(!l.canSnooze)
+        var r = s; r.snoozes = 3; #expect(!r.canSnooze)
+    }
+    @Test func everySoundIsAudibleAndSafe() {
+        for s in AlarmSounds.all where s.system == nil {
+            let x = AlarmSounds.samples(s.id)
+            #expect(x != nil && x!.count > 20_000, "\(s.id) too short")
+            let peak = x!.map { abs($0) }.max() ?? 0
+            #expect(peak > 0.3 && peak <= 1.0, "\(s.id) peak \(peak)")
+            #expect(!x!.contains { $0.isNaN })
+            #expect(abs(x!.first!) < 0.05 && abs(x!.last!) < 0.05, "\(s.id) would click when it loops")
+        }
+        #expect(AlarmSounds.sound("nope").id == AlarmSounds.all[0].id)
+    }
+    @Test func oldFilesStillLoad() throws {
+        let old = #"{"id":"\#(UUID().uuidString)","title":"x","world":"work","tinyStep":"s","createdAt":0}"#
+        let t = try JSONDecoder().decode(TodoTask.self, from: Data(old.utf8))
+        #expect(t.alarm == .off)
+        let rem = #"{"id":"\#(UUID().uuidString)","title":"x","enabled":true,"schedule":{"kind":"atTime","intervalMinutes":120,"startMinute":0,"endMinute":0,"weekdays":[]},"symbol":"bell"}"#
+        let r = try JSONDecoder().decode(ReminderItem.self, from: Data(rem.utf8))
+        #expect(r.level == .off)
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("s-\(UUID()).json")
+        try Data(#"{"sensingEnabled":false,"places":{"officeNetworks":[],"homeNetworks":[]}}"#.utf8).write(to: u)
+        let s = SettingsStore(fileURL: u); #expect(s.alarm == AlarmPrefs())
+        s.alarm.soundID = "klaxon"; #expect(SettingsStore(fileURL: u).alarm.soundID == "klaxon")
+    }
+    @Test func taskStoreKeepsAlarmOnRepeat() {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("cb-\(UUID())")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let store = TaskStore(fileURL: dir.appendingPathComponent("tasks.json"))
+        guard let p = task("wake up @7am /every day !!") else { Issue.record("parse"); return }
+        let t = store.add(parsed: p)
+        #expect(store.tasks.first { $0.id == t.id }?.alarm == .relentless)
+        store.setAlarm(t.id, .loud)
+        #expect(store.tasks.first { $0.id == t.id }?.alarm == .loud)
+    }
+}

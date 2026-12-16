@@ -131,6 +131,7 @@ struct PopoverView: View {
             Text("#  category   #atlas #nov #orb #work #life").font(.caption2)
             Text("@  when or where   @tomorrow 5pm  @mon  @in 2h  @office").font(.caption2)
             Text("/  actions   /water  /remind  /every  /boss  /done  /pause").font(.caption2)
+            Text("!  loud alarm   !!  relentless alarm (needs a time):  wake up @7am /every day !!").font(.caption2)
             Text("Tab completes a suggestion. Example: fix sms #atlas @fri /every week").font(.caption2).foregroundStyle(.secondary)
         }
         .padding(8).frame(maxWidth: .infinity, alignment: .leading)
@@ -153,6 +154,7 @@ struct QuickBarView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
             TextField("Add a task   # category   @ when   / action", text: $bar.line)
                 .textFieldStyle(.roundedBorder)
                 .focused($focused)
@@ -161,6 +163,15 @@ struct QuickBarView: View {
                 .onKeyPress(.downArrow) { bar.move(1); return .handled }
                 .onKeyPress(.upArrow) { bar.move(-1); return .handled }
                 .onAppear { focused = true }
+                Button { bar.alarm = bar.alarm.next } label: {
+                    Image(systemName: bar.alarm.symbol).font(.body.weight(.semibold))
+                        .foregroundStyle(bar.alarm == .off ? Color.secondary : (bar.alarm == .loud ? Color.orange : Color.red))
+                        .frame(width: 26, height: 22)
+                        .background(bar.alarm == .off ? Color.clear : Color.primary.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                }
+                .buttonStyle(.plain)
+                .help("Alarm for this one: " + bar.alarm.title + ". Click to change. Or type ! (loud) or !! (relentless).")
+            }
             if !bar.suggestions.isEmpty {
                 VStack(spacing: 0) {
                     ForEach(Array(bar.suggestions.prefix(6).enumerated()), id: \.offset) { i, s in
@@ -217,6 +228,11 @@ struct RemindersCard: View {
                 Text(detail(item)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
+            Button { reminders.setAlarm(item.id, item.level.next) } label: {
+                Image(systemName: item.level.symbol)
+                    .foregroundStyle(item.level == .off ? Color.secondary : (item.level == .loud ? Color.orange : Color.red))
+            }
+            .buttonStyle(.plain).help("Alarm: " + item.level.title + ". Click to change.")
             Toggle("", isOn: Binding(get: { item.enabled }, set: { on in
                 reminders.setEnabled(item.id, on)
                 if on { nudges.askNotificationsIfNeeded() }
@@ -230,7 +246,7 @@ struct RemindersCard: View {
     }
 
     private func detail(_ item: ReminderItem) -> String {
-        let place = item.place.map { " \u{00B7} \($0.rawValue) only" } ?? ""
+        let place = (item.place.map { " \u{00B7} \($0.rawValue) only" } ?? "") + (item.level == .off ? "" : " \u{00B7} \(item.level.title.lowercased())")
         if let o = item.once { return "once \u{00B7} " + o.formatted(date: .abbreviated, time: .shortened) + place }
         return item.schedule.summary + place
     }
@@ -295,19 +311,29 @@ struct TaskRow: View {
                 }
             }
             Divider()
+            Menu("Alarm") {
+                ForEach(AlarmLevel.allCases, id: \.self) { l in
+                    Button { store.setAlarm(task.id, l) } label: { Label(l.title, systemImage: task.alarm == l ? "checkmark" : l.symbol) }
+                }
+            }
             Button(task.isBoss ? "Remove boss mark" : "Make boss") { store.toggleBoss(task.id) }
             if task.recurrence != nil { Button("Skip this one") { store.skip(task.id) } }
             Button("Delete", role: .destructive) { store.delete(task.id) }
         }
     }
 
-    private var hasMeta: Bool { task.dueAt != nil || task.recurrence != nil || task.place != nil }
+    private var hasMeta: Bool { task.dueAt != nil || task.recurrence != nil || task.place != nil || task.alarm != .off }
 
     private var meta: some View {
         HStack(spacing: 6) {
             if let d = task.dueAt { chip("calendar", dueText(d)) }
             if let r = task.recurrence { chip("repeat", r.summary) }
             if let p = task.place { chip(p == .office ? "building.2" : "house", p.rawValue) }
+            if task.alarm != .off {
+                Label(task.alarm == .loud ? "loud" : "relentless", systemImage: task.alarm.symbol).font(.caption2.weight(.semibold))
+                    .foregroundStyle(task.alarm == .loud ? Color.orange : Color.red)
+                    .padding(.horizontal, 6).padding(.vertical, 2).background(.thinMaterial, in: Capsule())
+            }
         }
     }
 

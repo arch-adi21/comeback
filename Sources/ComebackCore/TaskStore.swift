@@ -79,12 +79,17 @@ public final class TaskStore: ObservableObject {
     public func add(parsed: ParsedTask) -> TodoTask {
         var t = TodoTask(title: parsed.title, world: parsed.world, createdAt: now(),
                          isBoss: parsed.isBoss, dueAt: parsed.due, dueHasTime: parsed.dueHasTime,
-                         place: parsed.place, recurrence: parsed.recurrence)
+                         place: parsed.place, recurrence: parsed.recurrence, alarm: parsed.alarm)
         if parsed.recurrence != nil { t.seriesID = UUID() }
         tasks.append(t)
         if parsed.isBoss { for j in tasks.indices where tasks[j].world == t.world && tasks[j].id != t.id { tasks[j].isBoss = false } }
         save()
         return t
+    }
+
+    public func setAlarm(_ id: UUID, _ level: AlarmLevel) {
+        guard let i = tasks.firstIndex(where: { $0.id == id }) else { return }
+        tasks[i].alarm = level; save()
     }
 
     public func start(_ id: UUID) {
@@ -123,7 +128,7 @@ public final class TaskStore: ObservableObject {
         let minute = t.dueHasTime ? (t.dueAt.map { cal.component(.hour, from: $0) * 60 + cal.component(.minute, from: $0) } ?? 0) : 0
         let next = rec.next(after: anchor, minuteOfDay: minute, calendar: cal)
         tasks.append(TodoTask(title: t.title, world: t.world, tinyStep: t.tinyStep, createdAt: now(),
-                              dueAt: next, dueHasTime: t.dueHasTime, place: t.place, recurrence: rec, seriesID: series))
+                              dueAt: next, dueHasTime: t.dueHasTime, place: t.place, recurrence: rec, seriesID: series, alarm: t.alarm))
     }
 
     /// Open repeating tasks that slipped into the past quietly move to their next slot. No penalty, no backlog.

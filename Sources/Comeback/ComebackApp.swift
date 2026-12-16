@@ -42,6 +42,7 @@ struct ComebackApp: App {
             return c.world
         }
 
+        AlarmCenter.shared.settings = hub.settings
         hub.onMeetingTime = { seconds, title in
             game.meetingTime(seconds: seconds, world: MeetingCredit.world(title: title, worlds: worlds.all))
         }

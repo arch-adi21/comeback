@@ -10,6 +10,8 @@ final class QuickBar: ObservableObject {
     @Published var preview = ""
     @Published var previewIsError = false
     @Published var feedback: QuickFeedback?
+    /// The bell button: how loud this one should be. Resets after each add so nothing shouts by accident.
+    @Published var alarm: AlarmLevel = .off { didSet { refresh() } }
 
     private let tasks: TaskStore
     private let reminders: ReminderStore
@@ -26,10 +28,23 @@ final class QuickBar: ObservableObject {
         suggestions = QuickSuggest.suggestions(for: line)
         selected = 0
         feedback = nil
-        let p = QuickParser.parse(line)
+        let p = withAlarm(QuickParser.parse(line))
         if line.trimmingCharacters(in: .whitespaces).isEmpty { preview = ""; previewIsError = false; return }
         preview = p.summary()
         if case .invalid = p { previewIsError = true } else { previewIsError = false }
+    }
+
+    /// Applies the bell button to a parsed task or reminder (a typed ! or !! wins if it is louder).
+    private func withAlarm(_ p: ParsedInput) -> ParsedInput {
+        guard alarm != .off else { return p }
+        switch p {
+        case .task(var t):
+            t.alarm = max(t.alarm, alarm)
+            if t.due == nil && t.recurrence == nil { return .invalid("An alarm needs a time: add @7am or @in 30m") }
+            return .task(t)
+        case .reminder(var r): r.alarm = max(r.alarm, alarm); return .reminder(r)
+        default: return p
+        }
     }
 
     func move(_ d: Int) {
@@ -52,12 +67,12 @@ final class QuickBar: ObservableObject {
            !suggestions.contains(where: { $0.insert == String(last).lowercased() }) {
             _ = acceptSelected(); return
         }
-        let parsed = QuickParser.parse(line)
+        let parsed = withAlarm(QuickParser.parse(line))
         let fb = QuickRunner.run(parsed, tasks: tasks, reminders: reminders, worlds: worlds)
         if let e = fb.effect { apply(e) }
         if fb.ok, case .reminder = parsed { nudges.askNotificationsIfNeeded() }
         let keep = line
-        if fb.ok { line = "" } else { line = keep }
+        if fb.ok { line = ""; alarm = .off } else { line = keep }
         feedback = fb
         clearTimer?.invalidate()
         clearTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: false) { [weak self] _ in self?.feedback = nil }
@@ -106,15 +121,22 @@ final class ReminderCenter {
         let meeting = sensing ? hub.effectiveMeeting : MeetingState.none
         let place = sensing ? hub.place : Place.unknown
         let away = sensing && hub.category == .idle
-        for f in engine.tick(now: now, items: reminders.items, meeting: meeting, place: place, away: away) {
+        // Alarms must also work with focus sensing off, so the meeting state is read even then (it only comes from your calendar).
+        let alarmMeeting = hub.settings.sensingEnabled ? meeting : hub.meetingStateFromCalendar
+        for f in engine.tick(now: now, items: reminders.items, meeting: alarmMeeting, place: place, away: away) {
             deliverReminder(f)
         }
-        notifyDueTasks(now: now, meeting: meeting, place: place, away: away)
+        notifyDueTasks(now: now, meeting: alarmMeeting, place: place, away: away)
     }
 
     private func sound(_ c: UNMutableNotificationContent) { if hub.settings.soundsEnabled { c.sound = .default } }
 
     private func deliverReminder(_ f: ReminderFire) {
+        if f.alarm != .off {
+            AlarmCenter.shared.ring(id: f.id.uuidString, title: f.title, level: f.alarm, onDone: { [weak self] in self?.engine.acknowledge(f.id) })
+            if f.isOneOff { DispatchQueue.main.async { self.reminders.remove(f.id) } }
+            return
+        }
         let c = UNMutableNotificationContent()
         c.title = f.isRepeat ? "Still there?" : "Reminder"
         c.body = f.title
@@ -126,13 +148,22 @@ final class ReminderCenter {
     }
 
     private func notifyDueTasks(now: Date, meeting: MeetingState, place: Place, away: Bool) {
-        if case .inMeeting = meeting { return }
-        if away { return }
+        var inMeeting = false
+        if case .inMeeting = meeting { inMeeting = true }
         let cal = Calendar.current
         for t in tasks.openTasks where !notifiedTasks.contains(t.id) {
+            // Same rule as reminders: a loud alarm waits for meetings, a relentless one waits for nothing.
+            if (inMeeting && t.alarm != .relentless) || (away && t.alarm == .off) { continue }
             guard let at = t.remindAt(calendar: cal), now >= at, now.timeIntervalSince(at) < 3600 else { continue }
             if (t.place == .office && place == .home) || (t.place == .home && place == .office) { continue }
             notifiedTasks.insert(t.id)
+            if t.alarm != .off {
+                let id = t.id
+                AlarmCenter.shared.ring(id: id.uuidString, title: t.title, level: t.alarm,
+                                        onStart: { [weak self] in self?.tasks.start(id) },
+                                        onDone: nil)
+                continue
+            }
             let c = UNMutableNotificationContent()
             c.title = "Due now"
             c.body = "\u{201C}\(t.title)\u{201D}. Tiny first step: \(t.tinyStep)"
