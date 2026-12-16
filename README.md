@@ -51,6 +51,30 @@ Microphone and camera are never requested. After allowing Accessibility, macOS m
 - *Start fresh:* quit Comeback and delete `~/Library/Application Support/Comeback`. Your data lives only there. Settings has Backup and Restore.
 - *Uninstall:* turn off Open at login in the tour card or Settings, then drag Comeback to the Trash.
 
+## Connect your calendars (Google, Outlook, work accounts)
+
+Comeback reads meetings from the **Calendar app that comes with your Mac**, through the permission above. So any calendar that shows up in Apple Calendar shows up in Comeback. It does not need to be open: macOS keeps the calendars in sync in the background. Comeback does not log in to Google or Microsoft itself and never sees your password.
+
+**Add an account (about two minutes):**
+1. Open **System Settings**, then **Internet Accounts**, then **Add Account**.
+2. Pick your provider and sign in:
+   - **Google** (Gmail or Google Workspace): choose Google and sign in in the window that opens.
+   - **Outlook.com, Microsoft 365 or a work Exchange account**: choose **Microsoft Exchange** and enter your work email. If your company uses single sign-on, a Microsoft sign-in page opens.
+   - **iCloud**: choose iCloud and turn Calendars on.
+   - **Anything else** that speaks CalDAV (Fastmail, Nextcloud and similar): choose **Other**, then **CalDAV account**.
+3. On the next screen, switch **Calendars** on (you can leave Mail, Contacts and the rest off), then press Done.
+4. Open the **Calendar** app once and check that your meetings appear. Tick the calendars you want in its sidebar.
+5. Open the Comeback menu bar panel. Within a minute the **Meetings** card lists today's meetings. If it says "needs calendar", press **Allow calendar access** there.
+
+**If your workplace blocks adding the account** (some companies do, through admin policy): ask your IT team to allow it, or use a read-only link instead. In Outlook on the web, publish your calendar and copy the **ICS link**; in Google Calendar, copy the **secret address in iCal format** from the calendar's settings. Then in the Calendar app choose **File, New Calendar Subscription**, paste the link and set **Auto-refresh** to every 5 or 15 minutes. Treat that link like a password: anyone with it can read your calendar. Some companies turn publishing off.
+
+**Good to know:**
+- Comeback reads only start time, end time and whether an event has a Teams, Zoom, Meet or Webex link (it looks in the event's link, location and notes). Titles are read only if you turn on **Show meeting titles**, and are never saved.
+- All-day events are ignored.
+- A meeting you have declined still appears for now, because Comeback does not check your reply status yet.
+- Subscribed (link) calendars update only as often as their refresh setting, so a brand-new meeting can show up late.
+- If a meeting is missing in Comeback, first check that it appears in the Calendar app. If it is not there, the problem is the account sync, not Comeback.
+
 ## First minute
 - Click the bolt. Type a task and press Return. Try: `write report #work @tomorrow 5pm`
 - `#` picks a world, `@` sets when or where (`@mon`, `@in 2h`, `@office`), `/` runs an action (`/water`, `/every day`, `/done`, `/world Fitness`). Press Tab to complete.
@@ -84,6 +108,7 @@ The 3D models are made in Blender by scripts in `Art/` (`Art/build_asset.sh <nam
 ## Honest limits
 - Window titles need Accessibility access; without it, browser time cannot be sorted and shows as "not sorted yet".
 - Browser tabs are judged by the window title, not the web address.
+- Meetings you declined in your calendar are not filtered out yet.
 - Call detection from window titles is a best effort; titles differ between app versions. You can teach Comeback what is wrong.
 - Reminders only fire while the Mac is awake and Comeback is running. It is not an alarm clock.
 - This build is not notarized, so macOS asks once when you open it.
