@@ -15,6 +15,7 @@ final class PanelState: ObservableObject {
     @Published var sensingOpen = false
     @Published var helpOpen = false
     @Published var startupOpen = false
+    @Published var meetingsOpen = true
 }
 
 struct Collapsible<Content: View>: View {
@@ -50,6 +51,7 @@ struct PopoverView: View {
     @EnvironmentObject var tracker: FocusTracker
     @EnvironmentObject var game: GameStore
     @EnvironmentObject var startup: StartupState
+    @EnvironmentObject var hub: SensorHub
     @StateObject private var panel = PanelState()
 
     var body: some View {
@@ -65,8 +67,9 @@ struct PopoverView: View {
                         ForEach(store.openTasks) { task in TaskRow(task: task) }
                     }
                 }
-                .frame(maxHeight: 300)
+                .frame(minHeight: CGFloat(min(store.openTasks.count, 3)) * 92, maxHeight: 320)
             }
+            Collapsible(title: "Meetings", summary: meetingsSummary, open: $panel.meetingsOpen) { MeetingsCard() }
             Collapsible(title: "Reminders", summary: reminders.active.isEmpty ? "none on" : "\(reminders.active.count) on",
                         open: $panel.remindersOpen) { RemindersCard() }
             Collapsible(title: "Focus", summary: focusSummary, open: $panel.sensingOpen) { SensingCard() }
@@ -87,7 +90,13 @@ struct PopoverView: View {
             }
         }
         .padding(14)
-        .frame(width: 380)
+        .frame(width: 440)
+    }
+
+    private var meetingsSummary: String {
+        guard hub.calendarOK else { return "needs calendar" }
+        let left = hub.meetings.filter { $0.end > Date() }.count
+        return hub.meetings.isEmpty ? "none today" : "\(left) left today"
     }
 
     private var focusSummary: String {
@@ -456,5 +465,56 @@ struct SensingCard: View {
         case .inMeeting(let until): return "In a meeting until \(until.formatted(date: .omitted, time: .shortened))"
         case .upcoming(let at): return "Meeting at \(at.formatted(date: .omitted, time: .shortened))"
         }
+    }
+}
+
+
+/// Today's meetings, a switch for the 5-minute heads-up, and an opt-in for real titles.
+struct MeetingsCard: View {
+    @EnvironmentObject var hub: SensorHub
+    @EnvironmentObject var settings: SettingsStore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !hub.calendarOK {
+                Text("Comeback can't see your calendar yet.").font(.caption).foregroundStyle(.secondary)
+                Button("Allow calendar access") { hub.requestCalendar() }.controlSize(.small)
+            } else if hub.meetings.isEmpty {
+                Text("No meetings today.").font(.caption).foregroundStyle(.secondary)
+            } else {
+                let shown = Array(hub.meetings.filter { $0.end > Date().addingTimeInterval(-1800) }.prefix(6))
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(shown, id: \.key) { m in row(m) }
+                    if hub.meetings.count > shown.count {
+                        Text("+ \(hub.meetings.count - shown.count) earlier or later").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Divider()
+            VStack(alignment: .leading, spacing: 6) {
+                Toggle("Tell me 5 minutes before a meeting", isOn: $settings.meetingHeadsUp)
+                Toggle("Show meeting titles (otherwise just times)", isOn: Binding(
+                    get: { settings.meetingTitles },
+                    set: { settings.meetingTitles = $0; hub.refreshContext() }))
+            }
+            .font(.caption).toggleStyle(.checkbox)
+        }
+    }
+
+    private func row(_ m: Meeting) -> some View {
+        let now = Date()
+        let live = m.start <= now && now < m.end
+        let past = m.end <= now
+        return HStack(spacing: 8) {
+            Image(systemName: m.isOnline ? "video.fill" : "person.2.fill").font(.caption2)
+                .foregroundStyle(live ? Color.accentColor : Color.secondary).frame(width: 14)
+            Text("\(m.start.formatted(date: .omitted, time: .shortened)) – \(m.end.formatted(date: .omitted, time: .shortened))")
+                .font(.caption.monospacedDigit())
+            Text(m.title ?? "Meeting").font(.caption).lineLimit(1).foregroundStyle(.secondary)
+            Spacer()
+            if live { Text("now").font(.caption2.weight(.semibold)).foregroundStyle(Color.accentColor) }
+            else if !past { Text(m.start, style: .relative).font(.caption2).foregroundStyle(.secondary) }
+        }
+        .opacity(past ? 0.45 : 1)
     }
 }

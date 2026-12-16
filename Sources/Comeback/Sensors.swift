@@ -34,7 +34,8 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let fusion = MeetingFusion()
     private let events = EKEventStore()
     private let location = CLLocationManager()
-    private var meetings: [Meeting] = []
+    /// Today's timed events. Titles are filled only if you opted in.
+    @Published private(set) var meetings: [Meeting] = []
     private var lastSample = Date()
     private var fast: Timer?
     private var slow: Timer?
@@ -71,6 +72,13 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
         location.requestWhenInUseAuthorization()
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         refreshContext()
+    }
+
+    /// Asks only for Calendar (used by the Meetings card).
+    func requestCalendar() {
+        events.requestFullAccessToEvents { [weak self] granted, _ in
+            DispatchQueue.main.async { self?.calendarOK = granted; self?.refreshContext() }
+        }
     }
 
     /// macOS often applies a new Accessibility grant only to a freshly started copy of the app.
@@ -150,22 +158,26 @@ final class SensorHub: NSObject, ObservableObject, CLLocationManagerDelegate {
 
     // MARK: context (every 60 s): meetings, Wi-Fi, permissions
     func refreshContext() {
-        guard settings.sensingEnabled else { return }
-        accessibilityOK = AXIsProcessTrusted()
-        let ls = location.authorizationStatus
-        locationOK = (ls == .authorizedAlways || ls == .authorized)
-        network = locationOK ? CWWiFiClient.shared().interface()?.ssid() : nil
+        guard settings.sensingEnabled || settings.meetingHeadsUp else { return }
+        if settings.sensingEnabled {
+            accessibilityOK = AXIsProcessTrusted()
+            let ls = location.authorizationStatus
+            locationOK = (ls == .authorizedAlways || ls == .authorized)
+            network = locationOK ? CWWiFiClient.shared().interface()?.ssid() : nil
+        }
 
         let cal = EKEventStore.authorizationStatus(for: .event)
         calendarOK = (cal == .fullAccess)
         if calendarOK {
             let start = Calendar.current.startOfDay(for: Date())
             let end = Calendar.current.date(byAdding: .day, value: 1, to: start)!
-            // Read: start, end, and a yes/no for "has a Teams/Zoom/Meet link". Titles and attendees are never read or saved.
+            // Read: start, end, and a yes/no for "has a Teams/Zoom/Meet link". Titles only if you turned that on; attendees never.
+            let withTitles = settings.meetingTitles
             meetings = events.events(matching: events.predicateForEvents(withStart: start, end: end, calendars: nil))
                 .filter { !$0.isAllDay }
-                .map { Meeting(start: $0.startDate, end: $0.endDate, isOnline: Self.looksOnline($0)) }
-        }
+                .sorted { $0.startDate < $1.startDate }
+                .map { Meeting(start: $0.startDate, end: $0.endDate, isOnline: Self.looksOnline($0), title: withTitles ? $0.title : nil) }
+        } else if !meetings.isEmpty { meetings = [] }
         meeting = MeetingLogic.state(now: Date(), meetings: meetings)
     }
 

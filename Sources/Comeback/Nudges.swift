@@ -67,8 +67,32 @@ final class NudgeCenter: NSObject, ObservableObject, UNUserNotificationCenterDel
 
     private var topTask: TodoTask? { store.openTasks.first }
 
+    private var headsUpSent = Set<String>()
+
+    /// "Meeting in 5 min" for each meeting not yet announced. Works with just the calendar permission.
+    private func checkMeetingHeadsUp() {
+        guard hub.settings.meetingHeadsUp, hub.calendarOK else { return }
+        let now = Date()
+        headsUpSent = headsUpSent.filter { k in hub.meetings.contains { $0.key == k && $0.end > now } }
+        for m in MeetingLogic.headsUp(now: now, meetings: hub.meetings, sent: headsUpSent) {
+            headsUpSent.insert(m.key)
+            let mins = max(1, Int((m.start.timeIntervalSince(now) / 60).rounded()))
+            let c = UNMutableNotificationContent()
+            c.title = "Meeting in \(mins) min"
+            let at = m.start.formatted(date: .omitted, time: .shortened)
+            if let t = m.title, !t.isEmpty { c.body = "\(t), \(at)" } else { c.body = m.isOnline ? "Starts at \(at). It has a call link." : "Starts at \(at)." }
+            if hub.settings.soundsEnabled { c.sound = .default }
+            let center = UNUserNotificationCenter.current()
+            center.getNotificationSettings { s in
+                guard [.authorized, .provisional].contains(s.authorizationStatus) else { return }
+                center.add(UNNotificationRequest(identifier: "meeting-\(m.key)", content: c, trigger: nil)) { _ in }
+            }
+        }
+    }
+
     private func tick() {
         refreshNotificationStatus()          // so the card follows changes made in System Settings
+        checkMeetingHeadsUp()
         guard hub.settings.sensingEnabled else { if level != .none { settle() }; return }
         if let s = store.tasks.compactMap(\.startedAt).max(), s > lastStartSeen {
             lastStartSeen = s

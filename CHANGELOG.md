@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+- Meetings card in the menu-bar panel: today's meetings with times, call-link icon and "now / in 12 min".
+- Optional "Meeting in 5 min" notification, once per meeting. Needs only the Calendar permission; can be switched off.
+- Meeting titles stay unread unless you turn on "Show meeting titles" (never saved to disk).
+- Wider menu-bar panel (440 px) and a task list that no longer collapses.
+
 ## 0.2.0
 - 337 original CC0 looks (231 worlds, 106 hero avatars), 50+ levels with five visual stages and ranks.
 - Worlds window: orbiting worlds, journey, insights, hero and world pickers, add/edit/archive worlds.

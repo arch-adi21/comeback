@@ -189,3 +189,28 @@ import Foundation
         #expect(LookCatalog.shared.entry("legacy/atlas") != nil && LookCatalog.shared.entry("legacy/nova") != nil && LookCatalog.shared.entry("legacy/orbit") != nil)
     }
 }
+
+
+@Suite struct MeetingHeadsUpTests {
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    @Test func announcesOnceInsideTheWindow() {
+        let soon = Meeting(start: t0.addingTimeInterval(240), end: t0.addingTimeInterval(1800))
+        let far = Meeting(start: t0.addingTimeInterval(900), end: t0.addingTimeInterval(2700))
+        let past = Meeting(start: t0.addingTimeInterval(-60), end: t0.addingTimeInterval(600))
+        var sent = Set<String>()
+        let first = MeetingLogic.headsUp(now: t0, meetings: [far, soon, past], sent: sent)
+        #expect(first == [soon])
+        sent.insert(soon.key)
+        #expect(MeetingLogic.headsUp(now: t0, meetings: [far, soon, past], sent: sent).isEmpty)
+        #expect(MeetingLogic.headsUp(now: t0.addingTimeInterval(700), meetings: [far], sent: sent) == [far])
+    }
+    @Test func settingsDefaultsAndOldFile() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("s-\(UUID()).json")
+        try Data(#"{"sensingEnabled":false,"places":{"officeNetworks":[],"homeNetworks":[]}}"#.utf8).write(to: url)
+        let s = SettingsStore(fileURL: url)
+        #expect(s.meetingHeadsUp == true)
+        #expect(s.meetingTitles == false)
+        s.meetingTitles = true
+        #expect(SettingsStore(fileURL: url).meetingTitles == true)
+    }
+}

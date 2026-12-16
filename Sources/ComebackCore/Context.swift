@@ -1,11 +1,15 @@
 import Foundation
 
-public struct Meeting: Equatable {
+public struct Meeting: Equatable, Hashable {
     public var start: Date
     public var end: Date
+    /// Only filled when you turn on "Show meeting titles". Never saved to disk.
+    public var title: String? = nil
     /// True when the event carries a Teams, Zoom, Meet or Webex link. Only this yes/no is read, never the title or notes.
     public var isOnline: Bool
-    public init(start: Date, end: Date, isOnline: Bool = true) { self.start = start; self.end = end; self.isOnline = isOnline }
+    public init(start: Date, end: Date, isOnline: Bool = true, title: String? = nil) { self.start = start; self.end = end; self.isOnline = isOnline; self.title = title }
+    /// Stable key for "already notified" bookkeeping.
+    public var key: String { "\(Int(start.timeIntervalSince1970))-\(Int(end.timeIntervalSince1970))" }
 }
 
 public enum MeetingState: Equatable {
@@ -18,6 +22,12 @@ public enum MeetingLogic {
     /// The meeting that is on right now, if any.
     public static func current(now: Date, meetings: [Meeting]) -> Meeting? {
         meetings.filter { $0.start <= now && now < $0.end }.max { $0.end < $1.end }
+    }
+
+    /// Meetings that start within `lead` seconds from now and have not been announced yet (by `key`).
+    public static func headsUp(now: Date, meetings: [Meeting], lead: TimeInterval = 5 * 60, sent: Set<String>) -> [Meeting] {
+        meetings.filter { $0.start > now && $0.start.timeIntervalSince(now) <= lead && !sent.contains($0.key) }
+                .sorted { $0.start < $1.start }
     }
 
     /// `warn` = how early "upcoming" kicks in.
@@ -61,6 +71,10 @@ public final class SettingsStore: ObservableObject {
     @Published public var places = PlaceModel() { didSet { save() } }
     @Published public var soundsEnabled = true { didSet { save() } }
     @Published public var openWorldsAtLaunch = true { didSet { save() } }
+    /// Notify 5 minutes before a calendar meeting. On by default; only needs the calendar permission.
+    @Published public var meetingHeadsUp = true { didSet { save() } }
+    /// Show real meeting titles in the list and notification. Off by default: titles are otherwise never read.
+    @Published public var meetingTitles = false { didSet { save() } }
     /// Optional: use microphone/camera ON-OFF state to sharpen call detection. Off by default. No audio or video is ever read.
     @Published public var useCallSignals = false { didSet { save() } }
     /// What the hero is called. Yours to change.
@@ -73,17 +87,17 @@ public final class SettingsStore: ObservableObject {
     @Published public var setupDone = false { didSet { save() } }
     private let fileURL: URL
 
-    private struct Disk: Codable { var sensingEnabled: Bool; var places: PlaceModel; var soundsEnabled: Bool?; var openWorldsAtLaunch: Bool?; var useCallSignals: Bool?; var heroName: String?; var welcomed: Bool?; var heroLook: String?; var setupDone: Bool? }
+    private struct Disk: Codable { var sensingEnabled: Bool; var places: PlaceModel; var soundsEnabled: Bool?; var openWorldsAtLaunch: Bool?; var useCallSignals: Bool?; var heroName: String?; var welcomed: Bool?; var heroLook: String?; var setupDone: Bool?; var meetingHeadsUp: Bool?; var meetingTitles: Bool? }
 
     public init(fileURL: URL = TaskStore.defaultURL().deletingLastPathComponent().appendingPathComponent("settings.json")) {
         self.fileURL = fileURL
         if let data = try? Data(contentsOf: fileURL), let d = try? JSONDecoder().decode(Disk.self, from: data) {
-            sensingEnabled = d.sensingEnabled; places = d.places; soundsEnabled = d.soundsEnabled ?? true; openWorldsAtLaunch = d.openWorldsAtLaunch ?? true; useCallSignals = d.useCallSignals ?? false; heroName = d.heroName ?? "The Wanderer"; welcomed = d.welcomed ?? true; setupDone = d.setupDone ?? true; heroLook = d.heroLook ?? "legacy/hero"
+            sensingEnabled = d.sensingEnabled; places = d.places; soundsEnabled = d.soundsEnabled ?? true; openWorldsAtLaunch = d.openWorldsAtLaunch ?? true; useCallSignals = d.useCallSignals ?? false; heroName = d.heroName ?? "The Wanderer"; welcomed = d.welcomed ?? true; setupDone = d.setupDone ?? true; heroLook = d.heroLook ?? "legacy/hero"; meetingHeadsUp = d.meetingHeadsUp ?? true; meetingTitles = d.meetingTitles ?? false
         }
     }
 
     private func save() {
-        guard let data = try? JSONEncoder().encode(Disk(sensingEnabled: sensingEnabled, places: places, soundsEnabled: soundsEnabled, openWorldsAtLaunch: openWorldsAtLaunch, useCallSignals: useCallSignals, heroName: heroName, welcomed: welcomed, heroLook: heroLook, setupDone: setupDone)) else { return }
+        guard let data = try? JSONEncoder().encode(Disk(sensingEnabled: sensingEnabled, places: places, soundsEnabled: soundsEnabled, openWorldsAtLaunch: openWorldsAtLaunch, useCallSignals: useCallSignals, heroName: heroName, welcomed: welcomed, heroLook: heroLook, setupDone: setupDone, meetingHeadsUp: meetingHeadsUp, meetingTitles: meetingTitles)) else { return }
         try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: fileURL, options: [.atomic])
     }

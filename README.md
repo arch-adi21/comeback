@@ -7,13 +7,14 @@ and a friendly hero levels up with you. Nothing ever shrinks.
 Free and open source (code: MIT, all art: CC0). No account, no network, no tracking.
 
 ## Download
-**Latest: [Comeback 0.2.0](https://github.com/arch-adi21/comeback/releases/latest)**
+**Latest: [Comeback 0.3.0](https://github.com/arch-adi21/comeback/releases/latest)**
 
 | Version | Files | Notes |
 |---|---|---|
-| [0.2.0](https://github.com/arch-adi21/comeback/releases/tag/v0.2.0) | `Comeback-0.2.0.dmg`, `Comeback-0.2.0.zip`, `SHA256SUMS-0.2.0.txt` | Current. macOS 15 or newer. |
+| [0.3.0](https://github.com/arch-adi21/comeback/releases/tag/v0.3.0) | `Comeback-0.3.0.dmg`, `Comeback-0.3.0.zip`, `SHA256SUMS-0.3.0.txt` | Current. macOS 15 or newer. |
+| [0.2.0](https://github.com/arch-adi21/comeback/releases/tag/v0.2.0) | `Comeback-0.2.0.dmg`, `Comeback-0.2.0.zip`, `SHA256SUMS-0.2.0.txt` | Previous. |
 
-All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.2.0.txt`. See `CHANGELOG.md` for what changed.
+All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.3.0.txt`. See `CHANGELOG.md` for what changed.
 
 ## Install
 1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into **Applications**.
