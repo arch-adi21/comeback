@@ -15,17 +15,18 @@ Free and open source (code: MIT, all art: CC0). No account, no network, no track
 - Optional focus tracking that stays on your Mac ([how it scores](ACTIVITY_SCORING.md)).
 
 ## Download
-**Latest: [Comeback 0.6.0](https://github.com/arch-adi21/comeback/releases/latest)**
+**Latest: [Comeback 0.6.1](https://github.com/arch-adi21/comeback/releases/latest)**
 
 | Version | Files | Notes |
 |---|---|---|
-| [0.6.0](https://github.com/arch-adi21/comeback/releases/tag/v0.6.0) | `Comeback-0.6.0.dmg`, `Comeback-0.6.0.zip`, `SHA256SUMS-0.6.0.txt` | Current. macOS 15 or newer. |
+| [0.6.1](https://github.com/arch-adi21/comeback/releases/tag/v0.6.1) | `Comeback-0.6.1.dmg`, `Comeback-0.6.1.zip`, `SHA256SUMS-0.6.1.txt` | Current. macOS 15 or newer. |
+| [0.6.0](https://github.com/arch-adi21/comeback/releases/tag/v0.6.0) | `Comeback-0.6.0.dmg`, `Comeback-0.6.0.zip`, `SHA256SUMS-0.6.0.txt` | Previous. |
 | [0.5.0](https://github.com/arch-adi21/comeback/releases/tag/v0.5.0) | `Comeback-0.5.0.dmg`, `Comeback-0.5.0.zip`, `SHA256SUMS-0.5.0.txt` | Previous. |
 | [0.4.0](https://github.com/arch-adi21/comeback/releases/tag/v0.4.0) | `Comeback-0.4.0.dmg`, `Comeback-0.4.0.zip`, `SHA256SUMS-0.4.0.txt` | Previous. macOS 15 or newer. |
 | [0.3.0](https://github.com/arch-adi21/comeback/releases/tag/v0.3.0) | `Comeback-0.3.0.dmg`, `Comeback-0.3.0.zip`, `SHA256SUMS-0.3.0.txt` | Previous. macOS 15 or newer. |
 | [0.2.0](https://github.com/arch-adi21/comeback/releases/tag/v0.2.0) | `Comeback-0.2.0.dmg`, `Comeback-0.2.0.zip`, `SHA256SUMS-0.2.0.txt` | Previous. |
 
-All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.6.0.txt`. See `CHANGELOG.md` for what changed.
+All releases: https://github.com/arch-adi21/comeback/releases . Verify a download with `shasum -a 256 -c SHA256SUMS-0.6.1.txt`. See `CHANGELOG.md` for what changed.
 
 ## Install
 1. Open `Comeback.dmg` (or unzip `Comeback.zip`) and drag **Comeback** into **Applications**.

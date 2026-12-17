@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- Fixed: Sleep and Nap tasks no longer show a "Started" label or the "work on it for 2 minutes" line, which made no sense for sleep.
+
 ## 0.6.0
 - Smart counting: about 90 common task types (600+ phrases) each get their own rule. Sleep is counted from a night-time stretch with no use of the Mac, whether the laptop was open, closed or off; study, reading, writing and coding from minutes in the right apps; walks, gym and chores from time away plus one tap; water and push-ups from +1 taps.
 - `/sleep` marks bedtime for a more exact start. A clear night is counted automatically with an undo; a shorter one asks first.

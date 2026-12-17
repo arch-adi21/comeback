@@ -361,7 +361,7 @@ struct TaskRow: View {
                     TextField("Tiny first step", text: $ui.stepText)
                         .textFieldStyle(.roundedBorder).font(.caption)
                         .onSubmit { store.setTinyStep(task.id, ui.stepText); ui.editingStep = false }
-                } else {
+                } else if task.smart?.kind != .sleep && task.smart?.kind != .nap {
                     Text(task.tinyStep).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                         .onTapGesture { ui.stepText = task.tinyStep; ui.editingStep = true }
                 }
@@ -369,11 +369,13 @@ struct TaskRow: View {
                 if task.recurrence != nil {
                     Button("Skip") { store.skip(task.id) }.controlSize(.small).help("Skip this one. It costs nothing.")
                 }
-                if task.startedAt == nil, task.smart?.kind != .sleep, task.smart?.kind != .nap {
-                    Button("Start 2 min") { store.start(task.id) }
-                        .controlSize(.small)
-                } else {
-                    Label("Started", systemImage: "checkmark").font(.caption).foregroundStyle(.green)
+                if task.smart?.kind != .sleep && task.smart?.kind != .nap {
+                    if task.startedAt == nil {
+                        Button("Start 2 min") { store.start(task.id) }
+                            .controlSize(.small)
+                    } else {
+                        Label("Started", systemImage: "checkmark").font(.caption).foregroundStyle(.green)
+                    }
                 }
             }
         }
